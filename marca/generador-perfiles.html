@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Fotos de perfil ALMA PIEBALD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#15120f}
+  .lienzo{width:1024px;height:1024px;position:relative;overflow:hidden}
+  .lienzo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+
+<!-- 1 · LA MARCA PÍA ───────────────────────────────
+     La misma que lleva la web. Ámbar sobre tierra. -->
+<div class="lienzo" id="uno">
+  <svg viewBox="0 0 48 48">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F7BC63"/><stop offset="1" stop-color="#C9862C"/>
+      </linearGradient>
+    </defs>
+    <rect width="48" height="48" fill="#261A12"/>
+    <path d="M26 -6 C 14 8, 36 16, 21 27 C 10 35, 32 42, 27 54 L 56 54 L 56 -6 Z" fill="url(#g1)"/>
+  </svg>
+</div>
+
+<!-- 2 · EL MONOGRAMA, FONDO OSCURO ─────────────────
+     La A partida en sus dos capas. Para fondos oscuros. -->
+<div class="lienzo" id="dos">
+  <svg viewBox="0 0 1024 1024">
+    <defs>
+      <clipPath id="capa2" clipPathUnits="userSpaceOnUse">
+        <path d="M554 -128 C 298 171, 768 341, 448 576 C 213 747, 683 896, 576 1152 L 1194 1152 L 1194 -128 Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1024" height="1024" fill="#261A12"/>
+    <path d="M554 -128 C 298 171, 768 341, 448 576 C 213 747, 683 896, 576 1152 L 1194 1152 L 1194 -128 Z"
+          fill="#17100B"/>
+    <text x="512" y="722" text-anchor="middle"
+          font-family="Fraunces, Georgia, serif" font-weight="900" font-size="600"
+          letter-spacing="-18" fill="#F4EFE8">A</text>
+    <text x="512" y="722" text-anchor="middle" clip-path="url(#capa2)"
+          font-family="Fraunces, Georgia, serif" font-weight="900" font-size="600"
+          letter-spacing="-18" fill="#E9A542">A</text>
+  </svg>
+</div>
+
+<!-- 3 · EL MONOGRAMA, FONDO ÁMBAR ──────────────────
+     Para muros blancos: Instagram, LinkedIn. Ahí una
+     foto oscura se hunde y esta salta. -->
+<div class="lienzo" id="tres">
+  <svg viewBox="0 0 1024 1024">
+    <defs>
+      <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F7BC63"/><stop offset="1" stop-color="#D99235"/>
+      </linearGradient>
+      <clipPath id="capa3" clipPathUnits="userSpaceOnUse">
+        <path d="M554 -128 C 298 171, 768 341, 448 576 C 213 747, 683 896, 576 1152 L 1194 1152 L 1194 -128 Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1024" height="1024" fill="url(#g3)"/>
+    <text x="512" y="722" text-anchor="middle"
+          font-family="Fraunces, Georgia, serif" font-weight="900" font-size="600"
+          letter-spacing="-18" fill="#1C120B">A</text>
+    <text x="512" y="722" text-anchor="middle" clip-path="url(#capa3)"
+          font-family="Fraunces, Georgia, serif" font-weight="900" font-size="600"
+          letter-spacing="-18" fill="#4A2F14">A</text>
+  </svg>
+</div>
+
+<!-- 4 · LA MATERIA ─────────────────────────────────
+     El mismo corte, pero la mitad oscura es la tierra
+     de verdad del vídeo, no un color plano. -->
+<div class="lienzo" id="cuatro">
+  <svg viewBox="0 0 48 48">
+    <defs>
+      <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F7BC63"/><stop offset="1" stop-color="#C9862C"/>
+      </linearGradient>
+      <linearGradient id="hondo" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#140D08" stop-opacity=".82"/>
+        <stop offset=".55" stop-color="#140D08" stop-opacity=".30"/>
+        <stop offset="1" stop-color="#140D08" stop-opacity=".10"/>
+      </linearGradient>
+    </defs>
+    <rect width="48" height="48" fill="#1A120C"/>
+    <image href="hero-poster.jpg" x="-40" y="-14" width="108" height="76"
+           preserveAspectRatio="xMidYMid slice"/>
+    <rect width="48" height="48" fill="url(#hondo)"/>
+    <path d="M26 -6 C 14 8, 36 16, 21 27 C 10 35, 32 42, 27 54 L 56 54 L 56 -6 Z"
+          fill="url(#g4)" opacity=".94"/>
+  </svg>
+</div>
+
+</body>
+</html>
