@@ -4,13 +4,16 @@
 
 ## Qué es
 
-Web de empresa para **ALMA PIEBALD**, agencia que vende servicios de marketing
-y automatización con IA (el catálogo de origendigital.es, enfocado a IA).
+Web de empresa para **ALMA PIEBALD**, **consultoría de IA para marketing y
+ventas**: dibuja la forma de llegar al cliente, construye lo que haga falta
+(web, app, sitio, agente, campaña) y le enseña al cliente a llevarlo él.
 Construida con la skill de webs cinematográficas: héroe con vídeo movido por
 el scroll, y sitio real debajo.
 
 - **Carpeta que se publica:** `sitio-alma-piebald/` (index.html + assets/)
 - **Paquete de diseño:** `PAQUETE-DISENO-ALMA-PIEBALD.md` (raíz, no se publica)
+- **Marca:** `marca/` — fotos de perfil, portadas de redes, textos de WhatsApp
+  Business y biografías. No se publica con la web.
 - **Rama:** `claude/empresa-ia-website-8jfpwd`
 
 ## Decisiones cerradas
@@ -19,7 +22,8 @@ el scroll, y sitio real debajo.
 |---|---|
 | Nombre | ALMA PIEBALD |
 | Premisa | Dos naturalezas, un solo cuerpo. El alma es la pieza de dentro que aguanta; el pío es el caballo de dos capas. |
-| Público | Cualquier negocio que quiera vender más con IA |
+| Público | Quien tiene una idea, un proceso nuevo o uno que actualizar, y no sabe por dónde empezar |
+| Propuesta de valor | El camino hasta el cliente: dibujado, construido y **enseñado**. El cuarto paso es lo que nos separa de una agencia. |
 | Sensación | Futuro que se entiende |
 | Llamada a la acción | WhatsApp directo a **+34 681 044 795** |
 | Modelo de imagen | Seedream 5 Pro (ya usado) |
@@ -58,13 +62,31 @@ el scroll, y sitio real debajo.
   salen limpias, ningún tramo sin texto, cero errores de consola. Contraste del
   texto sobre el fondo ya compuesto: 3,8 en el peor píxel y 12,6 de media.
 
+- **Reenfoque a consultoría (11/12/2026).** Reescritos el titular, el problema,
+  los servicios, el proceso (de 3 a 4 pasos, el nuevo es «Os damos las llaves»),
+  la prueba, el precio, las preguntas (de 6 a 8) y el cierre. Fuera «Kit
+  Digital» de todo el repositorio. Bandas del héroe sin tocar, así que el vídeo
+  no ha hecho falta recodificarlo. Auditoría completa repetida después: todo
+  sigue pasando, cero errores de consola.
+- **Marca puesta al día con el mismo mensaje.** Textos de WhatsApp Business y
+  biografías de las cinco redes reescritos y medidos uno a uno contra el límite
+  más estricto de cada campo (los diez entran). Las cuatro portadas
+  regeneradas con la frase nueva y revisadas con la plantilla de avatar y
+  recorte móvil: nada queda tapado ni fuera.
+
 ## Pendiente
 
-1. **Publicar.** Es lo único que queda. Falta decidir dónde: dominio propio
+1. **Confirmar el precio del seguimiento.** La tarjeta «Seguimiento» mantiene
+   los **450 €/mes** de la etapa anterior, cuando lo que se vendía era otra
+   cosa. El alcance ha cambiado y la cifra no está confirmada. La tarjeta del
+   medio («El camino, montado») va a propósito sin número: pone «Precio
+   cerrado», porque un precio inventado en una web es un precio que luego hay
+   que defender.
+2. **Publicar.** Falta decidir dónde: dominio propio
    (recomendado, p. ej. `almapiebald.es`), subdominio temporal de hosting, o
    GitHub Pages (ojo: la raíz del repo ya publica el gestor de torneos, habría
    que servir la web en una subcarpeta con una dirección poco presentable).
-2. **Al publicar, corregir la etiqueta marcada `<!-- DEPLOY STEP -->`** en
+3. **Al publicar, corregir la etiqueta marcada `<!-- DEPLOY STEP -->`** en
    `index.html`: `og:image` apunta a `https://almapiebald.es/assets/hero-ending.jpg`,
    un dominio que todavía no existe. Hay que poner la dirección real.
 

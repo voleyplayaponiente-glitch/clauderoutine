@@ -70,59 +70,68 @@ y el carril de la acción se queda limpio.
 - Subtítulo: Publicidad, contenido y agentes que atienden solos. Sin humo, sin permanencia y con las ventas a la vista.
 - CTA: **Hablar por WhatsApp**
 
-## 6. El guion de abajo del pliegue
+## 6. El guión de abajo del pliegue
+
+Reescrito el 11/12/2026 con el enfoque de consultoría. Lo que se vende es el
+camino hasta el cliente: dibujado, construido y enseñado. La web publicada
+manda sobre este documento; si los dos no dicen lo mismo, el equivocado es
+este.
 
 Orden de secciones, cada una empujando al único CTA de WhatsApp.
 
-1. **El problema** (lenguaje literal de los compradores)
+1. **El problema** (lo que de verdad frena al comprador)
    - Antetítulo: EL PROBLEMA DE SIEMPRE
-   - Titular: Te mandan informes. Tú necesitas ventas.
-   - Cuerpo: Impresiones, alcance, seguidores ganados. Un PDF precioso cada mes y ni una línea sobre cuánto has vendido. La agencia factura por horas de gestión, así que cuantas más horas, mejor le va. A ti eso no te paga las nóminas.
-   - Remate: Aquí se cobra por lo que se mueve, no por lo que se tarda.
+   - Titular: Lo tienes pensado. Y sigue sin existir.
+   - Cuerpo: esa forma distinta de llegar al cliente que lleva años dando vueltas y nunca ha sido el momento. El enemigo no es la agencia: es la idea parada.
+   - Balance a dos columnas. Lo que alquilas: un perfil en una red, un hueco en un anuncio, una web de plantilla, un informe cada mes, y tachado, algo tuyo. Lo que te queda: un camino propio al cliente, lo construido en tus cuentas, tu equipo sabiendo usarlo, y tachado, dependencia.
 
-2. **Qué hacemos** (4 tarjetas, cada una con su imagen o su motivo SVG)
-   - Publicidad que aprende sola · Campañas en Meta, Google, TikTok y LinkedIn. La IA prueba cien variantes mientras tú duermes y apaga sola lo que no vende.
-   - Contenido a ritmo de máquina · Vídeo, foto de producto y publicaciones para todo el mes, generados y revisados por una persona antes de salir.
-   - Agentes que atienden solos · Responden WhatsApp y web a cualquier hora, cualifican al que pregunta y te pasan solo al que va en serio.
-   - Web, Kit Digital y facturación · La web, la factura electrónica y la ayuda pública tramitada. Sin cutreweb y sin desaparecer al mes siguiente.
+2. **Qué hacemos** (4 tarjetas, cada una con su motivo SVG)
+   - El camino hasta tu cliente - por dónde te llega hoy, por dónde debería, y qué hay que construir para que exista.
+   - Webs, apps y sitios - lo que el camino pida, montado y en tus cuentas.
+   - Contenido y campañas - lo que recorre ese camino una vez abierto.
+   - Agentes que atienden solos - el final del camino cuando tú no estás.
+   - Nota: la lista nunca va sola. Siempre detras de para qué: llegar al cliente. Sin eso es un menú de agencia.
 
-3. **Cómo trabajamos** (3 pasos, los tres con imagen, sin asimetrías)
-   - 01 Miramos · Veinte minutos mirando tu negocio para encontrar dónde se te va el tiempo y dónde se te escapa el dinero. Gratis y sin compromiso.
-   - 02 Montamos · En dos semanas está funcionando lo primero. Empezamos por un solo problema concreto, no por una plataforma entera.
-   - 03 Medimos · Un panel con lo único que importa: cuánto entra, cuánto cuesta traerlo y cuánto queda. Lo abres tú cuando quieras.
+3. **Cómo trabajamos** (4 pasos, los cuatro con su motivo)
+   - 01 Miramos - veinte minutos para ver por dónde te llega hoy un cliente y dónde se pierde. Gratis.
+   - 02 Dibujamos - el camino que falta, antes de tocar nada. Sobre papel se cambia gratis.
+   - 03 Montamos - la primera pieza funcionando en dos semanas, no medio año.
+   - 04 Os damos las llaves - enseñamos a tu equipo a llevarlo. Es el paso que nos separa de una agencia y no se puede recortar.
 
-4. **El momento interactivo: el deslizador pío**
+4. **El momento interactivo: la calculadora**
    - Antetítulo: PÁSALE LA MANO POR ENCIMA
-   - Titular: El mismo negocio, las dos capas.
-   - Panel partido que el visitante arrastra: a un lado el mes como es hoy, al otro el mes con las dos naturalezas trabajando. Cifras concretas de tiempo y respuesta, no promesas.
+   - El visitante mueve las horas que se le van a la semana en publicar, responder, presupuestar y repetir el mismo informe. Sale lo que recupera al mes. Cifras suyas, no promesas nuestras.
 
 5. **La prueba**
    - Antetítulo: SIN MAQUILLAJE
-   - Titular: Somos nuevos. Esto es lo que sí podemos enseñarte.
-   - Tres datos honestos con su fuente, en vez de testimonios inventados: solo 4 de cada 10 pymes españolas usa IA a diario; la queja número uno con las agencias es el informe sin ventas; el miedo número uno con la IA no es técnico, es no saber por dónde empezar.
+   - Titular: Somos nuevos. Esto es lo que si podemos enseñarte.
+   - Tres datos con fuente en vez de testimonios inventados: 41% de pymes españolas con IA a diario; 2 semanas hasta tener funcionando la primera pieza; 0 el miedo tecnico, que lo que frena es no saber por dónde empezar.
 
-6. **Preguntas de verdad** (las objeciones reales encontradas en la investigación)
-   - ¿Y si la IA se equivoca? · Se equivoca, claro. Por eso nada sale sin que lo mire una persona, y por eso empezamos por un trozo pequeño del negocio en vez de por todo a la vez. Si algo falla, se apaga en un minuto y sigues como estabas.
-   - ¿Va a sonar todo a robot? · Los agentes hablan con tus palabras, no con las de un manual. Y cuando la conversación se pone seria, te la pasan a ti. Un cliente enfadado no habla con una máquina.
-   - ¿Qué pasa con los datos de mis clientes? · Se quedan donde deben, con contrato de encargado de tratamiento firmado y borrado cuando lo pidas. Te decimos qué herramienta toca qué dato, por escrito.
-   - ¿Cuánto tarda en verse algo? · Lo primero funcionando en dos semanas. Resultados de venta, entre uno y tres meses. Quien te prometa ventas en treinta días te está vendiendo humo.
-   - ¿Hay permanencia? · No. Mes a mes. Si un mes no te aportamos, lo dejas y te llevas todo lo montado, cuentas y accesos incluidos.
-   - ¿No sé por dónde empezar, y eso me da vergüenza? · Es la respuesta más común que hay. Nadie te ha explicado nunca cómo aplicar esto a un negocio como el tuyo. Para eso son los veinte minutos.
+6. **Preguntas de verdad** (ocho, las objeciones reales)
+   - Y si la IA se equivoca - nada sale sin que lo mire una persona y se empieza por un trozo pequeño.
+   - Va a sonar todo a robot - hablan con tus palabras y pasan la conversación seria a una persona.
+   - Qué pasa con los datos de mis clientes - contrato de encargado de tratamiento y por escrito qué herramienta toca qué dato.
+   - Cuánto tarda en verse algo - lo primero en dos semanas, venta entre uno y tres meses.
+   - Hay permanencia - no, y lo construido queda en tus cuentas.
+   - Y si luego quiero llevarlo yo - es el plan desde el principio: el paso 04 existe para eso.
+   - Hace falta que yo entienda de IA - no, y no es tu trabajo saberlo.
+   - No se por dónde empezar y me da algo de corte - es la respuesta más común que hay.
 
 7. **Precio honesto**
    - Antetítulo: LO QUE CUESTA
    - Titular: Los números, antes de que preguntes.
-   - Tres bloques con rango real y qué incluye cada uno, más la línea: El diagnóstico de veinte minutos no cuesta nada y no lleva compromiso. Si después no te encaja, te quedas con lo que hemos visto.
+   - Diagnóstico, 0 euros. El camino montado, precio cerrado antes de empezar, marcado como por dónde empieza casi todo el mundo. Seguimiento mensual.
+   - Cierre: el diagnóstico de veinte minutos no cuesta nada y no lleva compromiso.
 
 8. **Cierre y CTA**
-   - Titular: Cuéntanos qué te quita el tiempo.
-   - Cuerpo: Escríbenos por WhatsApp con una frase. Te decimos en el momento si esto es para ti o si todavía no te hace falta.
+   - Titular: Cuentaños que tienes en la cabeza.
+   - Cuerpo: esa idea que llevas tiempo queriendo montar, o el proceso que sabes que se puede hacer mejor.
    - Botón: Hablar por WhatsApp
-   - Microcopy bajo el botón: Contesta una persona. Suele tardar menos de una hora en horario de oficina.
+   - Microcopy bajo el botón: contesta una persona, suele tardar menos de una hora en horario de oficina.
 
 9. **Pie**
    - Nombre, la frase Dos naturalezas, un solo cuerpo, enlaces y aviso legal.
-   - Divulgación, en positivo y a la vista: Las imágenes y el vídeo de esta página están generados con IA por nosotros mismos. Es la mejor carta de presentación que tenemos.
+   - Divulgacion, en positivo y a la vista: las imágenes y el vídeo de esta pagina están generados con IA por nosotros mismos. Es la mejor carta de presentación que tenemos.
 
 **Formulario:** no hay formulario. El CTA es un enlace directo a WhatsApp con el mensaje ya
 escrito, que es lo que menos fricción tiene con la pyme española. No hay backend, así que

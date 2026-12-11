@@ -5,20 +5,26 @@ uno. Están escritos por debajo del límite más estricto que se encuentra, porq
 las fuentes no coinciden: unas dan 256 caracteres para la descripción y otras
 512. Así entra seguro, se edite desde la app o desde la API.
 
----
-
-## 1 · Descripción del negocio (241)
-
-> Ponemos la IA a trabajar en negocios de verdad. Publicidad, contenido y agentes que atienden solos, sobre el oficio de siempre. Sin humo, sin permanencia y con las ventas a la vista. Escríbenos y en veinte minutos te decimos qué automatizar.
-
-Es el texto largo del perfil. Dice qué vendemos, con qué tono y qué pasa si
-escriben. Las tres cosas que alguien necesita antes de decidirse a escribir.
+Versión del 11/12/2026, reescrita con el enfoque de consultoría: lo que se
+vende es el camino hasta el cliente, montado y enseñado, no una lista de
+servicios sueltos.
 
 ---
 
-## 2 · Acerca de (66)
+## 1 · Descripción del negocio (210)
 
-> La IA puesta a trabajar en tu negocio. Sin humo y sin permanencia.
+> Consultoría de IA para marketing y ventas. Dibujamos tu forma de llegar al cliente, construimos lo que haga falta (web, app, agente, campaña) y te enseñamos a llevarlo tú. Diagnóstico de veinte minutos, gratis.
+
+Es el texto largo del perfil. Dice las tres cosas en el orden en que importan:
+qué somos, qué hacemos de principio a fin y qué pasa si escriben. Lo de
+«te enseñamos a llevarlo tú» es lo que nos separa de una agencia, así que no
+se puede caer al recortar.
+
+---
+
+## 2 · Acerca de (70)
+
+> Construimos tu forma de llegar al cliente. Y te enseñamos a manejarla.
 
 Este es el campo corto, el que sale debajo del nombre. Tiene que leerse de un
 vistazo.
@@ -31,13 +37,17 @@ Suena mejor, pero dice menos de lo que se vende. La primera convierte más.
 
 ---
 
-## 3 · Mensaje de bienvenida, automático (148)
+## 3 · Mensaje de bienvenida, automático (139)
 
-> Hola, gracias por escribir a Alma Piebald. Cuéntanos qué parte de tu semana se te va en tareas que se repiten y te decimos qué se puede automatizar.
+> Hola, gracias por escribir a Alma Piebald. Cuéntanos qué te gustaría poder hacer y te decimos si se puede construir y por dónde se empieza.
 
 Se envía solo la primera vez que alguien escribe. Está por debajo de 160
 caracteres a propósito: así se lee entero en la notificación del móvil, sin
 abrir el chat.
+
+La pregunta es «qué te gustaría poder hacer», no «qué problema tienes». Quien
+escribe a una consultoría suele venir con una idea en la cabeza, y esta
+pregunta le da sitio para contarla.
 
 No promete un plazo de respuesta. Si se quiere prometer, hay que cumplirlo:
 añadir «Te contestamos hoy mismo» solo si de verdad se contesta hoy mismo.
@@ -59,11 +69,15 @@ Atajos que se escriben con `/` dentro del chat.
 
 **`/diagnostico`**
 
-> Son veinte minutos por videollamada. Nos cuentas cómo trabajas ahora, te decimos qué se puede quitar de encima y cuánto costaría. Si no vemos nada que merezca la pena, te lo decimos y ya está. ¿Qué día te viene bien?
+> Son veinte minutos por videollamada. Nos cuentas qué tienes en la cabeza, aunque esté a medias, y te decimos si se puede construir, por dónde se empieza y cuánto costaría. Si no vemos nada que merezca la pena, te lo decimos y ya está. ¿Qué día te viene bien?
 
 **`/precio`**
 
-> No tenemos tarifa cerrada porque no todos los negocios necesitan lo mismo. Lo que sí tenemos: nada de permanencia, nada de letra pequeña y un precio cerrado antes de empezar. El diagnóstico de veinte minutos es gratis y de ahí sale la cifra.
+> El diagnóstico de veinte minutos es gratis y de ahí sale la cifra. Luego hay un precio cerrado antes de empezar, nada de permanencia y nada de letra pequeña. No damos tarifa por teléfono porque no sabríamos qué estamos presupuestando.
+
+**`/camino`**
+
+> Primero miramos cómo llegas hoy al cliente y dónde se pierde la gente. Después dibujamos el camino que falta. Luego montamos lo que haga falta: web, app, agente, campaña, lo que el camino pida. Y al final os enseñamos a llevarlo, que es la parte que nadie cuenta.
 
 **`/web`**
 
@@ -71,7 +85,7 @@ Atajos que se escriben con `/` dentro del chat.
 
 **`/ia`**
 
-> Normal, casi nadie sabe por dónde empezar. Por eso no te pedimos que lo sepas: nos cuentas cómo trabajas hoy y el trabajo de traducir eso a algo que funcione es nuestro.
+> No hace falta. Nadie que nos escribe sabe de IA, y no es su trabajo saberlo. Tú cuentas qué te gustaría poder hacer; traducir eso a algo que funcione es lo nuestro. Y cuando esté montado, te enseñamos a manejarlo sin que tengas que entender lo de dentro.
 
 ---
 
@@ -82,9 +96,13 @@ Atajos que se escriben con `/` dentro del chat.
 - **«Soluciones», «transformación digital», «potenciar», «líderes en».** Es el
   lenguaje del que no quiere decir qué hace. La web entera está escrita para
   evitarlo y el perfil tiene que sonar igual.
+- **«Kit Digital».** Suena a 2021 y a trámite. Lo que se vende aquí no es una
+  subvención.
+- **Listas de servicios sin camino.** «Webs, apps, agentes y campañas» a secas
+  es un menú de agencia. Siempre va detrás de para qué: llegar al cliente.
 - **Promesas de plazo que no se cumplen.** Vale más no prometer nada que
   prometer «respuesta inmediata» y tardar seis horas.
-- **Precios en el perfil.** Se negocian después del diagnóstico.
+- **Precios en el perfil.** Se cierran después del diagnóstico.
 
 ## Qué rellenar además
 
