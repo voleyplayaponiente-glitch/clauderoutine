@@ -330,7 +330,7 @@ body[data-mode="static"] .scrollcue{display:none}
   font-family:var(--display);font-size:clamp(28px,3.4vw,42px);font-weight:600;
   color:var(--accent);min-width:3.4em;text-align:right;letter-spacing:-.03em;
 }
-.calc__scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#6F6459;margin:-4px 0 0;letter-spacing:.06em}
+.calc__scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#6F6459;margin:8px 0 0;letter-spacing:.06em}
 
 /* la barra pía: el negocio del visitante, partido en sus dos capas */
 .calc__coat{
