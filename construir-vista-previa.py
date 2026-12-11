@@ -5,9 +5,9 @@ El sitio real vive en sitio-alma-piebald/ repartido en index.html, style.css y
 app.js. Para publicarlo como artefacto de claude.ai hace falta un archivo unico
 y sin etiquetas html/head/body, porque el artefacto pone su propio esqueleto.
 
-Este script hace justo eso, y ademas desactiva la carga del video y de la
-portada: en la vista previa esos archivos no existen todavia, asi que la pagina
-cae sola en el heroe fijo sin lanzar peticiones que fallen.
+El CSS y el JS se incrustan dentro del archivo. El video y la portada NO: son
+binarios, asi que se publican como archivos de apoyo del artefacto en las mismas
+rutas assets/ que pide el codigo. Por eso aqui se dejan las referencias intactas.
 
     python3 construir-vista-previa.py
 
@@ -21,6 +21,9 @@ import re
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 SITIO = os.path.join(RAIZ, 'sitio-alma-piebald')
 SALIDA = os.path.join(RAIZ, 'preview-alma-piebald.html')
+
+# lo que el artefacto tiene que publicar al lado del HTML
+MEDIOS = ('assets/hero-scrub.mp4', 'assets/hero-poster.jpg')
 
 FUENTES = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -45,26 +48,28 @@ def main():
     cuerpo = re.search(r'<body[^>]*>(.*)</body>', html, re.S).group(1)
     cuerpo = cuerpo.replace('<script src="assets/app.js"></script>', '')
 
-    # sin video ni portada: que caiga en el heroe fijo y no pida nada a la red
-    js = js.replace("var VIDEO_SRC  = 'assets/hero-scrub.mp4';", "var VIDEO_SRC  = '';")
-    js = js.replace("var POSTER_SRC = 'assets/hero-poster.jpg';", "var POSTER_SRC = '';")
-    js = js.replace("var videoFailed = false;", "var videoFailed = !VIDEO_SRC;")
-    js = js.replace("(function preloadPoster() {",
-                    "(function preloadPoster() {\n    if (!POSTER_SRC) return;", 1)
-    for marca in ("var VIDEO_SRC  = '';", "if (!POSTER_SRC) return;"):
-        if marca not in js:
-            raise SystemExit('No se pudo desactivar la carga de medios: falta ' + marca)
-
     # el titulo es el nombre del artefacto en la galeria: solo el nombre
     partes = ['<title>ALMA PIEBALD</title>', FUENTES,
               '<style>\n' + css + '\n</style>', cuerpo.strip(),
               '<script>\n' + js + '\n</script>']
-    with io.open(SALIDA, 'w', encoding='utf-8') as f:
-        f.write('\n'.join(partes))
+    salida = '\n'.join(partes)
 
-    if 'assets/' in '\n'.join(partes):
-        raise SystemExit('Quedan referencias a assets/ en la vista previa')
+    # el JS tiene que seguir pidiendo los medios por su ruta: si alguien los
+    # desactiva, la vista previa cae al heroe fijo sin avisar
+    for ruta in MEDIOS:
+        if ruta not in salida:
+            raise SystemExit('La vista previa ya no pide ' + ruta)
+    if '<link rel="stylesheet" href="assets/style.css">' in salida:
+        raise SystemExit('El CSS quedo enlazado en vez de incrustado')
+
+    with io.open(SALIDA, 'w', encoding='utf-8') as f:
+        f.write(salida)
+
+    faltan = [r for r in MEDIOS if not os.path.exists(os.path.join(SITIO, r))]
     print('Escrito %s (%d bytes)' % (SALIDA, os.path.getsize(SALIDA)))
+    print('Publicar junto a el: ' + ', '.join(MEDIOS))
+    if faltan:
+        print('AVISO: faltan en disco: ' + ', '.join(faltan))
 
 
 if __name__ == '__main__':

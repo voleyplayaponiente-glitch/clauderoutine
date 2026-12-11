@@ -783,8 +783,8 @@ body[data-mode="static"] .curtain__braid{opacity:.4;filter:blur(56px)}
 (function () {
   'use strict';
 
-  var VIDEO_SRC  = '';
-  var POSTER_SRC = '';
+  var VIDEO_SRC  = 'assets/hero-scrub.mp4';
+  var POSTER_SRC = 'assets/hero-poster.jpg';
 
   var body    = document.body;
   var hero    = document.getElementById('hero');
@@ -827,7 +827,7 @@ body[data-mode="static"] .curtain__braid{opacity:.4;filter:blur(56px)}
   var mqNarrow  = window.matchMedia('(max-width: 900px)');
   var mqReduce  = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mqNoHover = window.matchMedia('(any-hover: none)');
-  var videoFailed = !VIDEO_SRC;
+  var videoFailed = false;
 
   function saveData() {
     var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -869,7 +869,6 @@ body[data-mode="static"] .curtain__braid{opacity:.4;filter:blur(56px)}
 
   /* la portada fija se intenta siempre: si no hay archivo, manda el telón dibujado */
   (function preloadPoster() {
-    if (!POSTER_SRC) return;
     var img = new Image();
     img.onload = function () { poster.src = POSTER_SRC; poster.setAttribute('data-on', '1'); };
     img.onerror = function () { /* el telón CSS ya está detrás, la página no se rompe */ };

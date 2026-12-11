@@ -1,6 +1,6 @@
 # Estado del proyecto · Web de ALMA PIEBALD
 
-Última actualización: 21/08/2026
+Última actualización: 11/12/2026
 
 ## Qué es
 
@@ -46,30 +46,38 @@ el scroll, y sitio real debajo.
   (tierra y ámbar líquido) en aire con polvo, 2560x1440, tercio izquierdo
   limpio para los titulares. Está en la cuenta de Magnific
   (jennifernietotv@gmail.com), proyecto Personal, identificador `huHaBjdvqL`.
+- **Vídeo del héroe montado.** Elegida la toma A (`ovC5Ukp829`, trenza suave):
+  mantiene el tercio izquierdo oscuro, que es el carril de los rótulos, y acaba
+  quieta. La B se abría hacia la izquierda y terminaba lavada en blanco.
+  Re-codificado a 1600x900, CRF 21, fotograma clave cada 8 (verificado: 15
+  claves en 121 fotogramas), 4,1 MB. De ahí salen `hero-poster.jpg` (primer
+  fotograma) y `hero-ending.jpg` (último, recortado a 1200x630 para cuando
+  compartan el enlace).
+- Auditoría repetida con el vídeo real: el tiempo avanza siempre (0 a 4,99 s
+  sobre 6.300 px de recorrido), rebobina al subir, las cuatro bandas entran y
+  salen limpias, ningún tramo sin texto, cero errores de consola. Contraste del
+  texto sobre el fondo ya compuesto: 3,8 en el peor píxel y 12,6 de media.
 
 ## Pendiente
 
-1. ~~Generar el vídeo.~~ **Hecho.** Dos tomas con Kling 2.5, 1080p, 5 s, 16:9,
-   desde el fotograma aprobado. 650 créditos gastados. Identificadores:
-   `ovC5Ukp829` (toma A, trenza suave) y `bxsOAGB5Y2` (toma B, hélice).
-   Falta que el cliente elija una.
-2. **Bajar el MP4 elegido a la máquina.** El proxy de red bloquea
-   `magnific.com` y `pikaso.cdnpk.net`, así que hay que arrastrarlo al chat o
-   pedir que desbloqueen esos dos dominios.
-3. **Procesarlo:** re-codificar con fotograma clave cada 8 (`-g 8 -keyint_min 8`),
-   sacar `hero-poster.jpg` y `hero-ending.jpg`, dejarlo en `assets/`.
-   Los comandos exactos están en el recetario de ffmpeg de la skill.
-4. **Publicar.** Falta decidir dónde: dominio propio, subdominio temporal de
-   hosting, o GitHub Pages (ojo: la raíz del repo ya publica el gestor de
-   torneos, habría que servir la web en una subcarpeta).
+1. **Publicar.** Es lo único que queda. Falta decidir dónde: dominio propio
+   (recomendado, p. ej. `almapiebald.es`), subdominio temporal de hosting, o
+   GitHub Pages (ojo: la raíz del repo ya publica el gestor de torneos, habría
+   que servir la web en una subcarpeta con una dirección poco presentable).
+2. **Al publicar, corregir la etiqueta marcada `<!-- DEPLOY STEP -->`** en
+   `index.html`: `og:image` apunta a `https://almapiebald.es/assets/hero-ending.jpg`,
+   un dominio que todavía no existe. Hay que poner la dirección real.
 
 ## Avisos
 
 - El conector de Magnific se cae y vuelve constantemente. Si no responde,
   reconectarlo desde claude.ai, Ajustes, Conectores.
-- La consola muestra un 404 de `assets/hero-poster.jpg` hasta que exista ese
-  archivo. Desaparece solo al añadir el vídeo.
-- Créditos de Magnific: unos 18.500 tras las dos imágenes y las dos tomas.
+- El conector de Magnific no puede descargar archivos por sí solo: el proxy
+  bloquea `magnific.com` y `pikaso.cdnpk.net`. Se resolvió añadiendo esos tres
+  dominios a la lista del entorno `clauderoutine` (no al Predeterminado). La
+  ruta que funciona para bajar material es `projects_download_zip` seguido de
+  `projects_download` con action `status`, que devuelve un enlace del CDN.
+- La toma descartada (`bxsOAGB5Y2`, la hélice) sigue en Magnific por si acaso.
 
 ## Vista previa navegable
 
@@ -77,7 +85,9 @@ el scroll, y sitio real debajo.
 en la raíz, fuera de la carpeta que se publica. Ese archivo está publicado como
 artefacto privado en:
 
-    https://claude.ai/code/artifact/8d2bb112-1d01-4fa1-8085-ca81a435606c
+    https://claude.ai/artifact/JS5StonxYwbZeTZ9cLicgs
 
-Para actualizarlo hay que volver a publicar pasando esa misma dirección, o se
-crea un artefacto nuevo con otro enlace.
+El vídeo y el póster NO van incrustados en ese archivo: se publican como
+archivos de apoyo del artefacto, en las mismas rutas `assets/` que pide el
+código. Para actualizarlo hay que volver a publicar el mismo archivo pasando
+`files` con esos dos medios, o se queda sin ellos.
