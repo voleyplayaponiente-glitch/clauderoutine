@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Portadas ALMA PIEBALD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Manrope:wght@400;500;700&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas:#0E0C0B; --accent:#E9A542; --accent-hi:#F7BC63;
+    --earth-deep:#261A12; --cream:#F4EFE8; --secundario:#A2968A;
+    --display:"Fraunces",Georgia,serif; --body:"Manrope",Arial,sans-serif;
+    --mono:"Space Mono",monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#15120f}
+
+  .tela{position:relative;overflow:hidden;background:var(--canvas)}
+  /* la textura real del heroe, sangrando por la derecha */
+  .tela .foto{position:absolute;inset:0;background-image:url(hero-poster.jpg);
+              background-repeat:no-repeat;background-size:cover}
+  /* velo: deja limpia la izquierda, donde cada red planta el avatar */
+  .tela .velo{position:absolute;inset:0}
+  .tela .cuerpo{position:absolute;display:flex;flex-direction:column;justify-content:center}
+
+  .marca{display:flex;align-items:center;gap:.62em}
+  .marca svg{flex:none}
+  .palabra{font-family:var(--display);font-weight:900;letter-spacing:.11em;
+           text-transform:uppercase;color:var(--cream);line-height:1;white-space:nowrap}
+  .palabra em{font-style:normal;font-weight:400;color:var(--secundario)}
+  .frase{font-family:var(--display);font-weight:600;color:var(--cream);line-height:1.12;
+         letter-spacing:-.015em}
+  .frase b{color:var(--accent);font-weight:600}
+  .pie{font-family:var(--mono);color:var(--accent);letter-spacing:.13em;text-transform:uppercase}
+  .sub{font-family:var(--body);color:var(--secundario);line-height:1.45}
+
+  /* ── 1 · LinkedIn, pagina de empresa · 1128x191 ───────────────
+        franja muy baja: cabe una linea y nada mas */
+  #li-empresa{width:1128px;height:191px}
+  #li-empresa .foto{background-position:72% 44%;background-size:150%}
+  #li-empresa .velo{background:
+     linear-gradient(90deg,#0E0C0B 0%,#0E0C0B 26%,rgba(14,12,11,.92) 40%,rgba(14,12,11,.42) 66%,rgba(14,12,11,.18) 100%)}
+  #li-empresa .cuerpo{left:300px;top:0;bottom:0;gap:13px}
+  #li-empresa .palabra{font-size:21px}
+  #li-empresa .marca svg{width:30px;height:30px}
+  #li-empresa .frase{font-size:28px}
+
+  /* ── 2 · LinkedIn, perfil personal · 1584x396 ─────────────────
+        el movil recorta los lados: todo al centro */
+  #li-perfil{width:1584px;height:396px}
+  #li-perfil .foto{background-position:70% 46%;background-size:135%}
+  #li-perfil .velo{background:
+     linear-gradient(90deg,#0E0C0B 0%,rgba(14,12,11,.96) 30%,rgba(14,12,11,.55) 62%,rgba(14,12,11,.2) 100%)}
+  #li-perfil .cuerpo{left:470px;top:0;bottom:0;gap:22px}
+  #li-perfil .palabra{font-size:26px}
+  #li-perfil .marca svg{width:38px;height:38px}
+  #li-perfil .frase{font-size:50px}
+  #li-perfil .sub{font-size:19px}
+
+  /* ── 3 · Facebook, pagina · 1640x624 ──────────────────────────
+        el movil ensena solo el centro: nada importante en los bordes */
+  #fb{width:1640px;height:624px}
+  #fb .foto{background-position:68% 50%;background-size:118%}
+  #fb .velo{background:
+     linear-gradient(90deg,#0E0C0B 0%,rgba(14,12,11,.95) 26%,rgba(14,12,11,.5) 60%,rgba(14,12,11,.16) 100%)}
+  #fb .cuerpo{left:480px;top:0;bottom:0;gap:26px;width:860px}
+  #fb .palabra{font-size:30px}
+  #fb .marca svg{width:44px;height:44px}
+  #fb .frase{font-size:66px}
+  #fb .sub{font-size:22px}
+  #fb .pie{font-size:15px}
+
+  /* ── 4 · X · 1500x500 ────────────────────────────────────────── */
+  #equis{width:1500px;height:500px}
+  #equis .foto{background-position:72% 48%;background-size:132%}
+  #equis .velo{background:
+     linear-gradient(90deg,#0E0C0B 0%,rgba(14,12,11,.95) 28%,rgba(14,12,11,.5) 62%,rgba(14,12,11,.16) 100%)}
+  #equis .cuerpo{left:330px;top:0;bottom:0;gap:22px}
+  #equis .palabra{font-size:27px}
+  #equis .marca svg{width:38px;height:38px}
+  #equis .frase{font-size:56px}
+  #equis .sub{font-size:20px}
+</style>
+</head>
+<body>
+
+<!-- plantilla de la marca, repetida en cada portada -->
+<template id="marcaSVG">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <defs><clipPath class="recorte"><circle cx="24" cy="24" r="22"/></clipPath></defs>
+    <g>
+      <rect width="48" height="48" fill="#261A12"/>
+      <path d="M26 -6 C 14 8, 36 16, 21 27 C 10 35, 32 42, 27 54 L 56 54 L 56 -6 Z" fill="#E9A542"/>
+    </g>
+    <circle cx="24" cy="24" r="22" fill="none" stroke="#2A231D" stroke-width="1.5"/>
+  </svg>
+</template>
+
+<div class="tela" id="li-empresa">
+  <div class="foto"></div><div class="velo"></div>
+  <div class="cuerpo">
+    <div class="marca"><span class="hueco"></span><span class="palabra">ALMA <em>PIEBALD</em></span></div>
+    <p class="frase">Ponemos la IA a trabajar en <b>negocios de verdad</b>.</p>
+  </div>
+</div>
+
+<div class="tela" id="li-perfil">
+  <div class="foto"></div><div class="velo"></div>
+  <div class="cuerpo">
+    <div class="marca"><span class="hueco"></span><span class="palabra">ALMA <em>PIEBALD</em></span></div>
+    <p class="frase">Ponemos la IA a trabajar<br>en <b>negocios de verdad</b>.</p>
+    <p class="sub">Publicidad, contenido y agentes que atienden solos.</p>
+  </div>
+</div>
+
+<div class="tela" id="fb">
+  <div class="foto"></div><div class="velo"></div>
+  <div class="cuerpo">
+    <div class="marca"><span class="hueco"></span><span class="palabra">ALMA <em>PIEBALD</em></span></div>
+    <p class="frase">Ponemos la IA a trabajar<br>en <b>negocios de verdad</b>.</p>
+    <p class="sub">Publicidad, contenido y agentes que atienden solos.<br>Sin humo, sin permanencia y con las ventas a la vista.</p>
+    <p class="pie">Dos naturalezas · Un solo cuerpo</p>
+  </div>
+</div>
+
+<div class="tela" id="equis">
+  <div class="foto"></div><div class="velo"></div>
+  <div class="cuerpo">
+    <div class="marca"><span class="hueco"></span><span class="palabra">ALMA <em>PIEBALD</em></span></div>
+    <p class="frase">Ponemos la IA a trabajar<br>en <b>negocios de verdad</b>.</p>
+    <p class="sub">Publicidad, contenido y agentes que atienden solos.</p>
+  </div>
+</div>
+
+<script>
+  // una marca por portada, con su propio clipPath (los ids no pueden repetirse)
+  document.querySelectorAll('.marca .hueco').forEach(function (hueco, i) {
+    var svg = document.getElementById('marcaSVG').content.cloneNode(true);
+    var el = svg.querySelector('svg');
+    var id = 'rec' + i;
+    el.querySelector('clipPath').id = id;
+    el.querySelector('g').setAttribute('clip-path', 'url(#' + id + ')');
+    hueco.replaceWith(el);
+  });
+</script>
+</body>
+</html>

@@ -28,3 +28,28 @@ aquí da exactamente el mismo resultado. Necesita `hero-poster.jpg` al lado
 
 Para volver a sacarlas, abrir el HTML en un navegador y capturar cada bloque
 de 1024x1024, o repetir el render con Playwright.
+
+---
+
+# Portadas anchas
+
+Cuatro portadas, una por formato. Cada red recorta distinto y encima planta la
+foto de perfil sobre una esquina, así que no vale una sola imagen reescalada.
+
+| Archivo | Red | Medida |
+|---|---|---|
+| `portada-linkedin-empresa-1128x191.png` | LinkedIn, página de empresa | 1128×191 |
+| `portada-linkedin-perfil-1584x396.png` | LinkedIn, perfil personal | 1584×396 |
+| `portada-facebook-1640x624.png` | Facebook, página | 1640×624 |
+| `portada-x-1500x500.png` | X | 1500×500 |
+
+`prueba-de-portadas.png` las enseña con dos guías encima: el círculo ámbar es
+la foto de perfil que cada red pone por delante, y las líneas azules marcan lo
+que sobrevive en móvil. Esa prueba obligó a mover el texto a la derecha en la
+de Facebook, donde el avatar se comía el principio de dos líneas, y en la de
+perfil de LinkedIn, donde lo rozaba.
+
+El fondo de las cuatro es el fotograma real del vídeo de la portada de la web,
+así que todo pertenece al mismo mundo.
+
+`generador-portadas.html` las dibuja. Necesita `hero-poster.jpg` al lado.
