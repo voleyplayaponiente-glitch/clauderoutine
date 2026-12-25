@@ -12,6 +12,15 @@ export type Phase =
   | 'semifinales'
   | 'tercer_puesto'
   | 'final'
+  | 'cuadro' // fase final de doble eliminación (divisiones Oro/Plata)
+
+/** Sentinela de hueco (bye) en un cuadro: lado sin rival que avanza automáticamente. */
+export const BYE = '__BYE__'
+
+export type BracketDivision = 'oro' | 'plata'
+export type BracketType = 'winners' | 'losers' | 'grand_final'
+export type FormatoFinal = 'eliminacion_simple' | 'doble_oro_plata'
+export type CriterioDivision = 'primeros_de_grupo' | 'ranking_global'
 
 export type RegistrationStatus = 'inscrito' | 'pendiente' | 'confirmado' | 'baja'
 
@@ -65,8 +74,12 @@ export interface Match {
   bracketSlot?: string // unique slot id e.g. "QF1"
   winnerTo?: string // slot id that the winner advances to
   winnerToSide?: 'local' | 'visitante'
-  loserTo?: string // for third-place
+  loserTo?: string // for third-place / losers bracket drop
   loserToSide?: 'local' | 'visitante'
+  // doble eliminación (fase final Oro/Plata)
+  division?: BracketDivision // 'oro' | 'plata'
+  bracketType?: BracketType // 'winners' | 'losers' | 'grand_final'
+  rondaEtiqueta?: string // texto para la UI, p. ej. "WB R1", "LB R2", "Gran final"
   pista?: string
   hora?: string // ISO time or HH:mm
   sets: SetResult[]
@@ -78,6 +91,20 @@ export interface Group {
   id: Uuid
   nombre: string // "Grupo A"
   teamIds: Uuid[]
+  // Override opcional de puntuación por grupo (p. ej. grupos de 4 a 21 y de 5 a 15).
+  // Si no se define, se usa la puntuación de la categoría (CompetitionConfig).
+  alMejorDeTres?: boolean
+  puntosPorSet?: number
+  puntosSetDecisivo?: number
+  diferenciaDosPuntos?: boolean
+}
+
+/** Parámetros de puntuación efectivos (categoría o grupo). */
+export interface ScoringOverride {
+  alMejorDeTres?: boolean
+  puntosPorSet?: number
+  puntosSetDecisivo?: number
+  diferenciaDosPuntos?: boolean
 }
 
 export interface CompetitionConfig {
@@ -98,6 +125,11 @@ export interface CompetitionConfig {
   usarCabezasSerie: boolean
   evitarMismoGrupoEnCruces: boolean
   tiebreakOrder: TiebreakCriterion[]
+  // Fase final: eliminación simple (por defecto) o doble eliminación con divisiones Oro/Plata.
+  formatoFinal: FormatoFinal
+  // Criterio de reparto Oro/Plata (solo doble_oro_plata). Por defecto, los
+  // `clasificadosPorGrupo` primeros de cada grupo van a Oro; el resto a Plata.
+  criterioDivision: CriterioDivision
 }
 
 export interface Category {

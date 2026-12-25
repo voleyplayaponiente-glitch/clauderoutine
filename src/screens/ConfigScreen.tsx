@@ -69,10 +69,44 @@ export function ConfigScreen() {
                     <span className="text-sm font-medium">Diferencia mínima de 2 puntos</span>
                     <Toggle checked={cfg.diferenciaDosPuntos} onChange={(v) => set({ diferenciaDosPuntos: v })} />
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium">Partido por el 3.º puesto</span>
-                    <Toggle checked={cfg.tercerPuesto} onChange={(v) => set({ tercerPuesto: v })} />
-                  </div>
+                  {cfg.formatoFinal === 'eliminacion_simple' && (
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Partido por el 3.º puesto</span>
+                      <Toggle checked={cfg.tercerPuesto} onChange={(v) => set({ tercerPuesto: v })} />
+                    </div>
+                  )}
+                </div>
+              </Card>
+
+              <Card>
+                <h3 className="font-bold mb-4">Fase final</h3>
+                <div className="grid gap-3">
+                  <Field label="Formato de la fase final" hint="La doble eliminación reparte los equipos en dos divisiones (Oro y Plata); se queda fuera a la 2.ª derrota y cada división tiene su podio.">
+                    <Select
+                      value={cfg.formatoFinal}
+                      onChange={(v) => set({ formatoFinal: v as CompetitionConfig['formatoFinal'] })}
+                      options={[
+                        { value: 'eliminacion_simple', label: 'Eliminación simple' },
+                        { value: 'doble_oro_plata', label: 'Doble eliminación · Oro y Plata' },
+                      ]}
+                    />
+                  </Field>
+                  {cfg.formatoFinal === 'doble_oro_plata' && (
+                    <>
+                      <Field label="Reparto Oro / Plata" hint="Los primeros de cada grupo forman la división Oro; el resto, la Plata.">
+                        <Select
+                          value={cfg.criterioDivision}
+                          onChange={(v) => set({ criterioDivision: v as CompetitionConfig['criterioDivision'] })}
+                          options={[{ value: 'primeros_de_grupo', label: 'Primeros de cada grupo → Oro' }]}
+                        />
+                      </Field>
+                      <p className="text-muted text-sm">
+                        A la división <b>Oro</b> pasan los <b>{cfg.clasificadosPorGrupo}</b> primeros de cada grupo
+                        (ajústalo en «Clasificados por grupo»); el resto va a <b>Plata</b>. Tras generar el sorteo,
+                        la fase final se construye al completar los grupos.
+                      </p>
+                    </>
+                  )}
                 </div>
               </Card>
 

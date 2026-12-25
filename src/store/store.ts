@@ -23,6 +23,8 @@ function migrateTournament(t: Tournament): Tournament {
         ...c.config,
         jugadoresPorEquipo: c.config.jugadoresPorEquipo ?? 5,
         subcategorias: c.config.subcategorias ?? [],
+        formatoFinal: c.config.formatoFinal ?? 'eliminacion_simple',
+        criterioDivision: c.config.criterioDivision ?? 'primeros_de_grupo',
       },
     })),
   }

@@ -56,6 +56,7 @@ function headToHead(
   tiedIds: string[],
   matches: Match[],
   config: CompetitionConfig,
+  override?: Group,
 ): Record<string, number> {
   const wins: Record<string, number> = {}
   tiedIds.forEach((id) => (wins[id] = 0))
@@ -63,7 +64,7 @@ function headToHead(
   for (const m of matches) {
     if (!m.localId || !m.visitanteId) continue
     if (!tiedSet.has(m.localId) || !tiedSet.has(m.visitanteId)) continue
-    const o = computeOutcome(m, config)
+    const o = computeOutcome(m, config, override)
     if (!o.played || !o.winnerId) continue
     wins[o.winnerId] = (wins[o.winnerId] ?? 0) + 1
   }
@@ -89,7 +90,7 @@ export function computeStandings(
   )
 
   for (const m of groupMatches) {
-    const o = computeOutcome(m, config)
+    const o = computeOutcome(m, config, group)
     if (!o.played) continue
     const local = accs.get(m.localId!)
     const visit = accs.get(m.visitanteId!)
@@ -137,6 +138,7 @@ export function computeStandings(
         bucket.map((b) => b.teamId),
         groupMatches,
         config,
+        group,
       )
       valueOf = (a) => h2h[a.teamId] ?? 0
     } else {

@@ -5,7 +5,10 @@ import { categoryStandings } from './category'
 import { computeOutcome } from '@/engine/match'
 import { PHASE_LABEL, PHASE_SHORT } from './labels'
 import { champion } from '@/engine/bracket'
+import { podio } from '@/engine/doubleElim'
+import { BYE } from '@/types'
 import { hhmmToMinutes } from '@/engine/schedule'
+import type { BracketDivision } from '@/types'
 
 function header(doc: jsPDF, title: string, subtitle: string) {
   doc.setFontSize(18)
@@ -137,9 +140,51 @@ export function resultsSheetPDF(t: Tournament, cat: Category): jsPDF {
   return doc
 }
 
+/** Renders the Oro/Plata double-elimination divisions into a doc. Returns the next Y. */
+function divisionsIntoDoc(doc: jsPDF, cat: Category, startY: number): number {
+  let y = startY
+  const DIV: { key: BracketDivision; label: string }[] = [
+    { key: 'oro', label: 'División Oro' },
+    { key: 'plata', label: 'División Plata' },
+  ]
+  DIV.forEach(({ key, label }) => {
+    const dm = cat.matches
+      .filter((m) => m.division === key && m.localId !== BYE && m.visitanteId !== BYE)
+      .sort((a, b) => a.numero - b.numero)
+    if (dm.length === 0) return
+    const p = podio(cat.matches, cat.config, key)
+    autoTable(doc, {
+      startY: y,
+      head: [[label, 'Partido', 'Resultado']],
+      body: dm.map((m) => {
+        const o = computeOutcome(m, cat.config)
+        const res = m.status === 'finalizado' && o.played ? `${o.localSets}-${o.visitanteSets}` : 'vs'
+        const l = teamName(cat, m.localId) || m.localPlaceholder || ''
+        const v = teamName(cat, m.visitanteId) || m.visitantePlaceholder || ''
+        return [m.rondaEtiqueta ?? '', `${l}  —  ${v}`, res]
+      }),
+      styles: { fontSize: 8.5 },
+      headStyles: { fillColor: key === 'oro' ? [212, 160, 23] : [120, 120, 120] },
+    })
+    y = afterTableY(doc) + 3
+    const medals = [p.oro && `🥇 ${teamName(cat, p.oro)}`, p.plata && `🥈 ${teamName(cat, p.plata)}`, p.bronce && `🥉 ${teamName(cat, p.bronce)}`].filter(Boolean).join('   ')
+    if (medals) {
+      doc.setFontSize(10); doc.setTextColor(20)
+      doc.text(`Podio ${label}: ${medals}`, 14, y + 4)
+      y += 9
+    }
+    if (y > 250) { doc.addPage(); y = 20 }
+  })
+  return y
+}
+
 export function bracketPDF(t: Tournament, cat: Category): jsPDF {
   const doc = new jsPDF()
   header(doc, `Cuadro eliminatorio · ${cat.nombre}`, t.nombre)
+  if (cat.config.formatoFinal === 'doble_oro_plata') {
+    divisionsIntoDoc(doc, cat, 32)
+    return doc
+  }
   const phases = ['dieciseisavos', 'octavos', 'cuartos', 'semifinales', 'tercer_puesto', 'final'] as const
   let y = 32
   phases.forEach((p) => {
@@ -197,10 +242,14 @@ export function fullReportPDF(t: Tournament): jsPDF {
       y = afterTableY(doc) + 4
       if (y > 250) { doc.addPage(); y = 20 }
     })
-    const champ = champion(cat.matches.filter((m) => m.phase !== 'grupos'), cat.config)
-    if (champ) {
-      doc.setFontSize(12); doc.setTextColor(20)
-      doc.text(`🏆 Campeón ${cat.nombre}: ${teamName(cat, champ)}`, 14, y + 6)
+    if (cat.config.formatoFinal === 'doble_oro_plata') {
+      divisionsIntoDoc(doc, cat, y + 6)
+    } else {
+      const champ = champion(cat.matches.filter((m) => m.phase !== 'grupos'), cat.config)
+      if (champ) {
+        doc.setFontSize(12); doc.setTextColor(20)
+        doc.text(`🏆 Campeón ${cat.nombre}: ${teamName(cat, champ)}`, 14, y + 6)
+      }
     }
   })
   return doc
