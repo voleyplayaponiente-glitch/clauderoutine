@@ -171,7 +171,7 @@ export function resolveBracket(
   )
   const groupsComplete = groups.map((grp) => {
     const gms = groupMatches.filter((m) => m.grupoId === grp.id)
-    return gms.length > 0 && gms.every((m) => computeOutcome(m, config).played)
+    return gms.length > 0 && gms.every((m) => computeOutcome(m, config, grp).played)
   })
 
   for (const m of result) {

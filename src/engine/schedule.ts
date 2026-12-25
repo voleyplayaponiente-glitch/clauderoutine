@@ -1,4 +1,5 @@
 import type { Match, Phase, ScheduleConfig } from '@/types'
+import { BYE } from '@/types'
 
 const PHASE_ORDER: Phase[] = [
   'grupos',
@@ -8,6 +9,7 @@ const PHASE_ORDER: Phase[] = [
   'semifinales',
   'tercer_puesto',
   'final',
+  'cuadro',
 ]
 
 export function minutesToHHmm(base: string, offsetMin: number): string {
@@ -56,7 +58,8 @@ export function generateSchedule(matches: Match[], config: ScheduleConfig): Matc
   const courtFree = courts.map(() => 0)
   const assignments = new Map<string, ScheduledMatch>()
 
-  const teamsOf = (m: Match): string[] => [m.localId, m.visitanteId].filter(Boolean) as string[]
+  const teamsOf = (m: Match): string[] =>
+    [m.localId, m.visitanteId].filter((id): id is string => !!id && id !== BYE)
 
   for (const m of ordered) {
     const teams = teamsOf(m)
@@ -141,8 +144,8 @@ export function detectConflicts(
       // shared team overlap
       const teamsA = [a.localId, b.visitanteId] // placeholder, replaced below
       void teamsA
-      const aTeams = [a.localId, a.visitanteId].filter(Boolean).map((t) => teamKey(a, t as string))
-      const bTeams = [b.localId, b.visitanteId].filter(Boolean).map((t) => teamKey(b, t as string))
+      const aTeams = [a.localId, a.visitanteId].filter((t) => t && t !== BYE).map((t) => teamKey(a, t as string))
+      const bTeams = [b.localId, b.visitanteId].filter((t) => t && t !== BYE).map((t) => teamKey(b, t as string))
       const shared = aTeams.filter((t) => bTeams.includes(t))
       if (shared.length > 0) {
         if (overlaps(ia, ib)) {

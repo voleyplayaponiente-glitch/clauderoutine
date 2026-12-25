@@ -33,7 +33,8 @@ export function MatchResultModal({
   const [obs, setObs] = useState(match.observaciones ?? '')
   const [errors, setErrors] = useState<(string | null)[]>([])
 
-  const maxSets = setsToWin(cat.config) * 2 - 1
+  const grupo = match.grupoId ? cat.groups.find((g) => g.id === match.grupoId) : undefined
+  const maxSets = setsToWin(cat.config, grupo) * 2 - 1
   const local = teamLabel(cat, match, 'local')
   const visitante = teamLabel(cat, match, 'visitante')
 
@@ -48,9 +49,9 @@ export function MatchResultModal({
     let cleaned = sets.filter((s) => s.local !== 0 || s.visitante !== 0)
     // validate only when finished
     if (status === 'finalizado') {
-      const errs = cleaned.map((s, i) => validateSet(s, cat.config, i === maxSets - 1))
+      const errs = cleaned.map((s, i) => validateSet(s, cat.config, i === maxSets - 1, grupo))
       if (errs.some(Boolean)) { setErrors(errs); return }
-      const outcome = computeOutcome({ ...match, sets: cleaned }, { ...cat.config })
+      const outcome = computeOutcome({ ...match, sets: cleaned }, { ...cat.config }, grupo)
       if (!outcome.winnerId && (match.localId && match.visitanteId)) {
         setErrors(['El resultado no determina un ganador. Revisa los sets.'])
         return
