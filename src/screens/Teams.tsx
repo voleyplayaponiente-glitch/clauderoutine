@@ -5,6 +5,7 @@ import { IconPlus, IconTrash, IconDownload, IconUsers } from '@/components/icons
 import { RequireCategory } from '@/components/Guards'
 import { newTeam } from '@/lib/factory'
 import { teamsToCSV, csvToTeams, downloadText } from '@/lib/csv'
+import { slugify } from '@/lib/filename'
 import type { RegistrationStatus, Team } from '@/types'
 
 const ESTADOS: RegistrationStatus[] = ['inscrito', 'pendiente', 'confirmado', 'baja']
@@ -60,7 +61,7 @@ export function Teams() {
                     if (fileRef.current) fileRef.current.value = ''
                   }} />
                   <button className="btn btn-ghost" onClick={() => fileRef.current?.click()}>Importar CSV</button>
-                  <button className="btn btn-ghost" onClick={() => downloadText(`equipos-${cat.nombre}.csv`, teamsToCSV(cat.teams))}>
+                  <button className="btn btn-ghost" onClick={() => downloadText(`equipos-${slugify(cat.nombre)}.csv`, teamsToCSV(cat.teams))}>
                     <IconDownload size={17} /> Exportar
                   </button>
                   <button className="btn btn-primary" onClick={addOne} disabled={full}>
