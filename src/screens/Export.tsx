@@ -4,6 +4,7 @@ import { IconDownload, IconPrint } from '@/components/icons'
 import { RequireTournament } from '@/components/Guards'
 import { teamsPDF, groupsPDF, schedulePDF, standingsPDF, resultsSheetPDF, bracketPDF, fullReportPDF } from '@/lib/pdf'
 import { teamsToCSV, downloadText } from '@/lib/csv'
+import { slugify } from '@/lib/filename'
 import type { Category, Tournament } from '@/types'
 
 export function ExportScreen() {
@@ -15,11 +16,11 @@ export function ExportScreen() {
         const cat = t.categories.find((c) => c.id === activeCat?.id) ?? t.categories[0]
         const docs: { label: string; make: () => void }[] = cat
           ? [
-              { label: 'Listado de equipos', make: () => teamsPDF(t, cat).save(`equipos-${cat.nombre}.pdf`) },
-              { label: 'Composición de grupos', make: () => groupsPDF(t, cat).save(`grupos-${cat.nombre}.pdf`) },
-              { label: 'Clasificación de grupos', make: () => standingsPDF(t, cat).save(`clasificacion-${cat.nombre}.pdf`) },
-              { label: 'Hoja de resultados', make: () => resultsSheetPDF(t, cat).save(`resultados-${cat.nombre}.pdf`) },
-              { label: 'Cuadro eliminatorio', make: () => bracketPDF(t, cat).save(`cuadro-${cat.nombre}.pdf`) },
+              { label: 'Listado de equipos', make: () => teamsPDF(t, cat).save(`equipos-${slugify(cat.nombre)}.pdf`) },
+              { label: 'Composición de grupos', make: () => groupsPDF(t, cat).save(`grupos-${slugify(cat.nombre)}.pdf`) },
+              { label: 'Clasificación de grupos', make: () => standingsPDF(t, cat).save(`clasificacion-${slugify(cat.nombre)}.pdf`) },
+              { label: 'Hoja de resultados', make: () => resultsSheetPDF(t, cat).save(`resultados-${slugify(cat.nombre)}.pdf`) },
+              { label: 'Cuadro eliminatorio', make: () => bracketPDF(t, cat).save(`cuadro-${slugify(cat.nombre)}.pdf`) },
             ]
           : []
 
@@ -42,10 +43,10 @@ export function ExportScreen() {
               <Card>
                 <h3 className="font-bold mb-3">Documentos del torneo</h3>
                 <div className="flex flex-col gap-2">
-                  <button className="btn btn-ghost justify-between" onClick={() => schedulePDF(t, t.categories).save(`horario-${t.nombre}.pdf`)}>
+                  <button className="btn btn-ghost justify-between" onClick={() => schedulePDF(t, t.categories).save(`horario-${slugify(t.nombre)}.pdf`)}>
                     Horario completo (todas las categorías) <IconDownload size={17} />
                   </button>
-                  <button className="btn btn-primary justify-between" onClick={() => fullReportPDF(t).save(`informe-${t.nombre}.pdf`)}>
+                  <button className="btn btn-primary justify-between" onClick={() => fullReportPDF(t).save(`informe-${slugify(t.nombre)}.pdf`)}>
                     Informe completo del torneo <IconDownload size={17} />
                   </button>
                 </div>
@@ -55,7 +56,7 @@ export function ExportScreen() {
                 <h3 className="font-bold mb-3">CSV / Excel</h3>
                 <div className="flex flex-col gap-2">
                   {cat && (
-                    <button className="btn btn-ghost justify-between" onClick={() => downloadText(`equipos-${cat.nombre}.csv`, teamsToCSV(cat.teams))}>
+                    <button className="btn btn-ghost justify-between" onClick={() => downloadText(`equipos-${slugify(cat.nombre)}.csv`, teamsToCSV(cat.teams))}>
                       Equipos {cat.nombre} (CSV) <IconDownload size={17} />
                     </button>
                   )}
