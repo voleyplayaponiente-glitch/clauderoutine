@@ -27,7 +27,7 @@ poder añadir sincronización remota (PostgreSQL) en el futuro sin reescribir l�
 ```bash
 npm install
 npm run dev      # desarrollo (http://localhost:5173)
-npm test         # 38 pruebas unitarias (Vitest) del motor
+npm test         # 61 pruebas unitarias (Vitest) del motor
 npm run build    # tsc -b && vite build  (usa GITHUB_PAGES=true para base /clauderoutine/)
 npm run preview  # previsualizar producción / PWA
 ```
@@ -43,8 +43,17 @@ Cada categoría es totalmente independiente (equipos, grupos, resultados, cuadro
   - `groups.ts` / `fixtures.ts` — sorteo (cabezas de serie, keep-apart) + round-robin.
   - `bracket.ts` — genera/resuelve cuadro 8/16/32; `buildFirstRoundSeeds` evita
     cruces del mismo grupo antes de la final; propaga ganadores hasta el campeón.
-  - `schedule.ts` — horarios/pistas + detección de conflictos.
-  - `match.ts` — cómputo/validación de resultados (mejor de 3 / a un set, dif. 2).
+    `resolveBracket` es **genérica** (propaga `winnerTo`/`loserTo`) y la reutiliza el
+    formato de doble eliminación.
+  - `doubleElim.ts` — formato alternativo de fase final: **doble eliminación con
+    divisiones Oro/Plata** (cuadro de ganadores + perdedores + gran final, con **byes**
+    para un nº de equipos que no sea potencia de 2). `seedDivisions` reparte equipos a
+    Oro/Plata; `generateDoubleElimination` crea ambos cuadros; `podio` devuelve
+    🥇🥈🥉 por división (bronce = perdedor de la final del cuadro de perdedores).
+  - `schedule.ts` — horarios/pistas + detección de conflictos (ignora BYE).
+  - `match.ts` — cómputo/validación de resultados (mejor de 3 / a un set, dif. 2);
+    `effectiveScoring(config, group?)` permite **puntuación por grupo**; `isBye`/sentinela
+    `BYE` para auto-avance en cuadros con byes.
   - `defaults.ts` — config y colores por defecto.
 - `src/lib/` — persistencia (IndexedDB), store helpers de categoría, CSV, PDF, backup JSON, demo, router hash.
 - `src/store/store.ts` — estado global (Zustand) + persistencia con debounce.
@@ -54,9 +63,19 @@ Cada categoría es totalmente independiente (equipos, grupos, resultados, cuadro
 - Clasificación por defecto: PG → dif. sets → sets favor → dif. puntos → puntos favor → enfrentamiento directo → manual. **Orden configurable** en la pantalla de config.
 - Formatos por defecto: 8→2 grupos, 16→4, 32→8; clasifican 2 por grupo; partido 3.º puesto activable.
 - Al guardar/corregir un resultado se recalculan clasificación y cuadro; avisa si el cambio afecta rondas posteriores.
+- **Formato de fase final configurable** (`config.formatoFinal`): `eliminacion_simple`
+  (por defecto, un campeón por categoría) o `doble_oro_plata` (doble eliminación con
+  divisiones **Oro** y **Plata**: los `clasificadosPorGrupo` primeros de cada grupo → Oro,
+  el resto → Plata, según `config.criterioDivision='primeros_de_grupo'`). Cada división
+  tiene su podio (1º oro, 2º plata, 3º = perdedor de la final del cuadro de perdedores,
+  sin partido extra). Se elige en la pantalla de Configuración.
+- **Puntuación configurable por grupo**: override opcional en `Group` (`puntosPorSet`,
+  `puntosSetDecisivo`, `alMejorDeTres`, `diferenciaDosPuntos`) vía `effectiveScoring`;
+  permite, p. ej., grupos de 4 a 21 y de 5 a 15 en la misma categoría. Se aplica en la
+  clasificación y en la validación del modal de resultado.
 - **Jugadores por equipo configurable** por categoría (`config.jugadoresPorEquipo`, p. ej. 2 en 2x2, 5/6 otras). Se aplica a equipos nuevos; el modal de equipo pinta ese nº de campos.
 - **Subcategoría por equipo** (`Team.subcategoria`, p. ej. SUB-17/SUB-15 compitiendo en la misma competición SUB-17). Lista definible en `config.subcategorias`; en la pantalla de Equipos hay columna + filtro tipo pestaña.
-- Migración: `migrateTournament` en `store.ts` rellena `jugadoresPorEquipo`/`subcategorias` en datos guardados antiguos (aplicado en init/import/replaceAll).
+- Migración: `migrateTournament` en `store.ts` rellena `jugadoresPorEquipo`/`subcategorias`/`formatoFinal`/`criterioDivision` en datos guardados antiguos (aplicado en init/import/replaceAll).
 - CSV: exporta `Jugador1..N` + `Subcategoria`; importación por cabecera (compatible con exports antiguos de 2 jugadores) con respaldo posicional.
 
 ## Convenciones
@@ -66,12 +85,25 @@ Cada categoría es totalmente independiente (equipos, grupos, resultados, cuadro
 - `crypto.randomUUID` con fallback en `src/engine/id.ts`; evitar `Date.now()`/`Math.random()` dentro del motor puro salvo en sorteo/id.
 
 ## CI / Despliegue
-- `.github/workflows/deploy.yml`: en push a `main` o a la rama de desarrollo → tests + build (`GITHUB_PAGES=true`) + deploy a GitHub Pages (`enablement: true`).
-- Pages debe estar en **Settings → Pages → Source: GitHub Actions** (ya activado). El token por defecto no puede crear el site solo; requirió activación manual una vez.
+- `.github/workflows/deploy.yml`: en push a `main` **o** a la rama de desarrollo → job `build`
+  (tests del vóley + build con `GITHUB_PAGES=true`; además `npm ci`/test/build de la app de
+  **finanzas** en `finanzas/` y la combina en `dist/finanzas/`) → job `deploy` a GitHub Pages.
+- **IMPORTANTE — qué rama despliega de verdad:** el entorno `github-pages` tiene **reglas de
+  protección de rama** que **solo permiten desplegar desde la rama de desarrollo**
+  `claude/tournament-bracket-manager-gvrcdt`. Un push a `main` ejecuta el `build`, pero el
+  `deploy` se **rechaza** (*"Branch 'main' is not allowed to deploy to github-pages due to
+  environment protection rules"*). Por tanto **la rama de desarrollo es la que mantiene la
+  producción; fusionar a `main` NO despliega**. Para publicar un cambio hay que llevarlo a la
+  rama de desarrollo y hacer push (p. ej. tras fusionar el PR a `main`, `cherry-pick` o merge
+  de ese commit sobre la rama de desarrollo y push).
+- Si se quisiera que `main` desplegara, cambiarlo en **Settings → Environments → github-pages →
+  Deployment branches** (añadir `main` o «All branches»).
+- Pages está en **Settings → Pages → Source: GitHub Actions**. El token por defecto no puede
+  crear el site solo; requirió activación manual una vez (`enablement: true`).
 
 ## Estado / pendientes
-Terminado: todo el flujo funcional + **41 tests** + PWA + export PDF/CSV + backup JSON + vista pública/QR + jugadores por equipo configurables + subcategoría de equipo con filtro.
-Ampliable: drag-and-drop en calendario (hoy edición por selectores), siembra automática de mejores terceros en el cuadro, sincronización remota PostgreSQL, export `.xlsx` nativo.
+Terminado: todo el flujo funcional + **61 tests** + PWA + export PDF/CSV + backup JSON + vista pública/QR + jugadores por equipo configurables + subcategoría de equipo con filtro + **doble eliminación Oro/Plata** + **puntuación por grupo**.
+Ampliable: drag-and-drop en calendario (hoy edición por selectores), siembra automática de mejores terceros en el cuadro, «bracket reset» / partido de bronce dedicado en la doble eliminación, sincronización remota PostgreSQL, export `.xlsx` nativo.
 
 ## Notas de uso (PWA instalada)
 - Es PWA con `registerType: 'autoUpdate'`. Tras un despliegue nuevo, en la app instalada basta **recargar** (Mac: Cmd+R, a veces dos veces); si persiste lo antiguo, **Cmd+Q y reabrir**. Recargar/actualizar **no borra datos** (IndexedDB local); solo se pierden con «Borrar todos los datos» o limpieza manual del navegador.
