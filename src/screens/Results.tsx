@@ -6,8 +6,11 @@ import { MatchResultModal, teamLabel } from '@/components/MatchResult'
 import { computeOutcome } from '@/engine/match'
 import { PHASE_LABEL, STATUS_LABEL, STATUS_COLOR } from '@/lib/labels'
 import type { Category, Match, Phase } from '@/types'
+import { BYE } from '@/types'
 
-const PHASE_SEQ: Phase[] = ['grupos', 'dieciseisavos', 'octavos', 'cuartos', 'semifinales', 'tercer_puesto', 'final']
+const PHASE_SEQ: Phase[] = ['grupos', 'dieciseisavos', 'octavos', 'cuartos', 'semifinales', 'tercer_puesto', 'final', 'cuadro']
+
+const DIVISION_LABEL: Record<string, string> = { oro: 'Oro', plata: 'Plata' }
 
 export function Results() {
   const [phaseFilter, setPhaseFilter] = useState('all')
@@ -18,12 +21,17 @@ export function Results() {
     <RequireCategory>
       {(t, cat) => {
         const phases = PHASE_SEQ.filter((p) => cat.matches.some((m) => m.phase === p))
-        let matches = [...cat.matches]
+        // hide bye / phantom matches of the double-elimination bracket
+        let matches = cat.matches.filter((m) => m.localId !== BYE && m.visitanteId !== BYE)
         if (phaseFilter !== 'all') matches = matches.filter((m) => m.phase === phaseFilter)
         if (statusFilter !== 'all') matches = matches.filter((m) => m.status === statusFilter)
         matches.sort((a, b) => a.numero - b.numero)
 
-        const byGroup = (m: Match) => (m.grupoId ? cat.groups.find((g) => g.id === m.grupoId)?.nombre : PHASE_LABEL[m.phase])
+        const byGroup = (m: Match) => {
+          if (m.grupoId) return cat.groups.find((g) => g.id === m.grupoId)?.nombre
+          if (m.division) return `${DIVISION_LABEL[m.division] ?? m.division}${m.rondaEtiqueta ? ` · ${m.rondaEtiqueta}` : ''}`
+          return PHASE_LABEL[m.phase]
+        }
 
         return (
           <>

@@ -29,6 +29,8 @@ export function defaultConfig(numEquipos: 8 | 16 | 32): CompetitionConfig {
     usarCabezasSerie: true,
     evitarMismoGrupoEnCruces: true,
     tiebreakOrder: [...DEFAULT_TIEBREAK_ORDER],
+    formatoFinal: 'eliminacion_simple',
+    criterioDivision: 'primeros_de_grupo',
   }
 }
 

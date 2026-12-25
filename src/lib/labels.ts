@@ -8,6 +8,7 @@ export const PHASE_LABEL: Record<Phase, string> = {
   semifinales: 'Semifinales',
   tercer_puesto: '3.º y 4.º puesto',
   final: 'Final',
+  cuadro: 'Fase final',
 }
 
 export const PHASE_SHORT: Record<Phase, string> = {
@@ -18,6 +19,7 @@ export const PHASE_SHORT: Record<Phase, string> = {
   semifinales: 'Semis',
   tercer_puesto: '3.º puesto',
   final: 'Final',
+  cuadro: 'Cuadro',
 }
 
 export const STATUS_LABEL: Record<MatchStatus, string> = {

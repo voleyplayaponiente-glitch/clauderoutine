@@ -6,6 +6,8 @@ import { navigate } from '@/lib/router'
 import { demoTournament, demoSmall } from '@/lib/demo'
 import { categoryStandings, groupsComplete } from '@/lib/category'
 import { champion } from '@/engine/bracket'
+import { podio } from '@/engine/doubleElim'
+import { BYE } from '@/types'
 import type { Category } from '@/types'
 
 export function Dashboard() {
@@ -99,10 +101,15 @@ export function Dashboard() {
 function CategoryCard({ cat }: { cat: Category }) {
   const setActiveCategory = useStore((s) => s.setActiveCategory)
   const standings = categoryStandings(cat)
-  const played = cat.matches.filter((m) => m.status === 'finalizado').length
-  const total = cat.matches.length
-  const champ = champion(cat.matches.filter((m) => m.phase !== 'grupos'), cat.config)
+  const esDoble = cat.config.formatoFinal === 'doble_oro_plata'
+  const realMatches = cat.matches.filter((m) => m.localId !== BYE && m.visitanteId !== BYE)
+  const played = realMatches.filter((m) => m.status === 'finalizado').length
+  const total = realMatches.length
+  const champ = esDoble ? undefined : champion(cat.matches.filter((m) => m.phase !== 'grupos'), cat.config)
   const champTeam = cat.teams.find((t) => t.id === champ)
+  const nameOf = (id?: string) => (id ? cat.teams.find((t) => t.id === id)?.nombre : undefined)
+  const oro = esDoble ? podio(cat.matches, cat.config, 'oro') : undefined
+  const plata = esDoble ? podio(cat.matches, cat.config, 'plata') : undefined
 
   return (
     <Card style={{ borderTop: `4px solid ${cat.color}` }}>
@@ -124,12 +131,17 @@ function CategoryCard({ cat }: { cat: Category }) {
         <div className="chip mb-3" style={{ background: cat.color, color: '#fff', width: '100%', justifyContent: 'center', padding: '0.5rem' }}>
           <IconTrophy size={16} /> Campeón: {champTeam.nombre}
         </div>
+      ) : esDoble && (oro?.oro || plata?.oro) ? (
+        <div className="mb-3 text-sm flex flex-col gap-1">
+          {oro?.oro && <div>🥇 <b>Oro:</b> {nameOf(oro.oro)}</div>}
+          {plata?.oro && <div>🥈 <b>Plata:</b> {nameOf(plata.oro)}</div>}
+        </div>
       ) : (
         <p className="text-muted text-sm mb-3">
           {cat.groups.length === 0
             ? 'Sin sorteo realizado'
             : groupsComplete(cat)
-              ? 'Fase de grupos completa'
+              ? esDoble ? 'Fase final Oro/Plata en curso' : 'Fase de grupos completa'
               : `Fase de grupos en curso (${standings.length} grupos)`}
         </p>
       )}
