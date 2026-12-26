@@ -73,4 +73,19 @@ describe('validateSet', () => {
     expect(validateSet({ local: 21, visitante: 15 }, config, false)).toBeNull()
     expect(validateSet({ local: 23, visitante: 21 }, config, false)).toBeNull()
   })
+
+  describe('resultado libre', () => {
+    const libre = { resultadoLibre: true }
+    it('accepts any score below the target when resultadoLibre', () => {
+      // a 21-point config but the group/category plays free → 15-10 is valid
+      expect(validateSet({ local: 15, visitante: 10 }, config, false, libre)).toBeNull()
+      expect(validateSet({ local: 11, visitante: 9 }, config, false, libre)).toBeNull()
+    })
+    it('still requires a two point difference in free mode', () => {
+      expect(validateSet({ local: 15, visitante: 14 }, config, false, libre)).toMatch(/2 puntos/)
+    })
+    it('still rejects a tie in free mode', () => {
+      expect(validateSet({ local: 12, visitante: 12 }, config, false, libre)).toMatch(/empate/)
+    })
+  })
 })

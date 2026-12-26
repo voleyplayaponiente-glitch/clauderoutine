@@ -29,6 +29,7 @@ export type TiebreakCriterion =
   | 'diferencia_sets'
   | 'sets_favor'
   | 'diferencia_puntos'
+  | 'cociente_puntos' // ratio Σ puntos a favor ÷ Σ puntos en contra (neutral ante 21 vs 15)
   | 'puntos_favor'
   | 'enfrentamiento_directo'
 
@@ -97,6 +98,7 @@ export interface Group {
   puntosPorSet?: number
   puntosSetDecisivo?: number
   diferenciaDosPuntos?: boolean
+  resultadoLibre?: boolean
 }
 
 /** Parámetros de puntuación efectivos (categoría o grupo). */
@@ -105,6 +107,9 @@ export interface ScoringOverride {
   puntosPorSet?: number
   puntosSetDecisivo?: number
   diferenciaDosPuntos?: boolean
+  // Marcador libre: no se exige llegar a puntosPorSet; gana quien tenga más puntos.
+  // Se mantiene la validación de diferencia de 2 y de no empate.
+  resultadoLibre?: boolean
 }
 
 export interface CompetitionConfig {
@@ -120,6 +125,9 @@ export interface CompetitionConfig {
   puntosPorSet: number
   puntosSetDecisivo: number
   diferenciaDosPuntos: boolean
+  // Marcador libre: no se exige llegar a puntosPorSet (se admite cualquier marcador,
+  // gana quien tenga más puntos). Útil cuando los grupos juegan a tope distinto (21/15).
+  resultadoLibre?: boolean
   tercerPuesto: boolean
   sorteoAutomatico: boolean
   usarCabezasSerie: boolean
@@ -178,6 +186,7 @@ export interface StandingRow {
   puntosFavor: number
   puntosContra: number
   difPuntos: number
+  cociente: number // Σ puntos a favor ÷ Σ puntos en contra (0 si no ha jugado)
   puntosClasificacion: number // 2 win / 0 loss (volley-style optional)
   empateSinResolver: boolean
 }

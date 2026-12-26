@@ -27,7 +27,7 @@ poder añadir sincronización remota (PostgreSQL) en el futuro sin reescribir l�
 ```bash
 npm install
 npm run dev      # desarrollo (http://localhost:5173)
-npm test         # 61 pruebas unitarias (Vitest) del motor
+npm test         # 65 pruebas unitarias (Vitest) del motor
 npm run build    # tsc -b && vite build  (usa GITHUB_PAGES=true para base /clauderoutine/)
 npm run preview  # previsualizar producción / PWA
 ```
@@ -70,12 +70,18 @@ Cada categoría es totalmente independiente (equipos, grupos, resultados, cuadro
   tiene su podio (1º oro, 2º plata, 3º = perdedor de la final del cuadro de perdedores,
   sin partido extra). Se elige en la pantalla de Configuración.
 - **Puntuación configurable por grupo**: override opcional en `Group` (`puntosPorSet`,
-  `puntosSetDecisivo`, `alMejorDeTres`, `diferenciaDosPuntos`) vía `effectiveScoring`;
-  permite, p. ej., grupos de 4 a 21 y de 5 a 15 en la misma categoría. Se aplica en la
-  clasificación y en la validación del modal de resultado.
+  `puntosSetDecisivo`, `alMejorDeTres`, `diferenciaDosPuntos`, `resultadoLibre`) vía
+  `effectiveScoring`; permite, p. ej., grupos de 4 a 21 y de 5 a 15 en la misma categoría.
+  Se aplica en la clasificación y en la validación del modal de resultado.
+- **Marcador libre** (`config.resultadoLibre`, también por grupo): no se exige llegar a
+  `puntosPorSet`; se admite cualquier marcador y gana quien tenga más puntos (se mantiene
+  la diferencia de 2 y el no empate). Útil cuando los grupos juegan a tope distinto.
+- **Cociente de puntos** (`cociente_puntos`): criterio de desempate reordenable = Σ puntos
+  a favor ÷ Σ puntos en contra. Neutral ante 21 vs 15 (no premia las escalas altas). Se
+  muestra como columna «Coc.» en la clasificación.
 - **Jugadores por equipo configurable** por categoría (`config.jugadoresPorEquipo`, p. ej. 2 en 2x2, 5/6 otras). Se aplica a equipos nuevos; el modal de equipo pinta ese nº de campos.
 - **Subcategoría por equipo** (`Team.subcategoria`, p. ej. SUB-17/SUB-15 compitiendo en la misma competición SUB-17). Lista definible en `config.subcategorias`; en la pantalla de Equipos hay columna + filtro tipo pestaña.
-- Migración: `migrateTournament` en `store.ts` rellena `jugadoresPorEquipo`/`subcategorias`/`formatoFinal`/`criterioDivision` en datos guardados antiguos (aplicado en init/import/replaceAll).
+- Migración: `migrateTournament` en `store.ts` rellena `jugadoresPorEquipo`/`subcategorias`/`formatoFinal`/`criterioDivision`/`resultadoLibre` y añade `cociente_puntos` al orden de desempates en datos guardados antiguos (aplicado en init/import/replaceAll).
 - CSV: exporta `Jugador1..N` + `Subcategoria`; importación por cabecera (compatible con exports antiguos de 2 jugadores) con respaldo posicional.
 
 ## Convenciones
@@ -102,7 +108,7 @@ Cada categoría es totalmente independiente (equipos, grupos, resultados, cuadro
   crear el site solo; requirió activación manual una vez (`enablement: true`).
 
 ## Estado / pendientes
-Terminado: todo el flujo funcional + **61 tests** + PWA + export PDF/CSV + backup JSON + vista pública/QR + jugadores por equipo configurables + subcategoría de equipo con filtro + **doble eliminación Oro/Plata** + **puntuación por grupo**.
+Terminado: todo el flujo funcional + **65 tests** + PWA + export PDF/CSV + backup JSON + vista pública/QR + jugadores por equipo configurables + subcategoría de equipo con filtro + **doble eliminación Oro/Plata** + **puntuación por grupo** + **marcador libre** + **cociente de puntos**.
 Ampliable: drag-and-drop en calendario (hoy edición por selectores), siembra automática de mejores terceros en el cuadro, «bracket reset» / partido de bronce dedicado en la doble eliminación, sincronización remota PostgreSQL, export `.xlsx` nativo.
 
 ## Notas de uso (PWA instalada)

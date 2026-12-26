@@ -5,6 +5,7 @@ export const DEFAULT_TIEBREAK_ORDER: TiebreakCriterion[] = [
   'diferencia_sets',
   'sets_favor',
   'diferencia_puntos',
+  'cociente_puntos',
   'puntos_favor',
   'enfrentamiento_directo',
 ]
@@ -24,6 +25,7 @@ export function defaultConfig(numEquipos: 8 | 16 | 32): CompetitionConfig {
     puntosPorSet: 21,
     puntosSetDecisivo: 15,
     diferenciaDosPuntos: true,
+    resultadoLibre: false,
     tercerPuesto: true,
     sorteoAutomatico: true,
     usarCabezasSerie: true,

@@ -69,6 +69,13 @@ export function ConfigScreen() {
                     <span className="text-sm font-medium">Diferencia mínima de 2 puntos</span>
                     <Toggle checked={cfg.diferenciaDosPuntos} onChange={(v) => set({ diferenciaDosPuntos: v })} />
                   </div>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-sm font-medium">Resultado libre</span>
+                      <p className="text-muted text-xs">No exige llegar a los puntos por set (útil si los grupos juegan a tope distinto, p. ej. 21 y 15). Gana quien tenga más puntos, con diferencia de 2.</p>
+                    </div>
+                    <Toggle checked={cfg.resultadoLibre ?? false} onChange={(v) => set({ resultadoLibre: v })} />
+                  </div>
                   {cfg.formatoFinal === 'eliminacion_simple' && (
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Partido por el 3.º puesto</span>

@@ -55,6 +55,7 @@ export function StandingsTable({ cat, nombre, rows }: { cat: Category; nombre: s
               <th className="px-2 py-2" title="Perdidos">PP</th>
               <th className="px-2 py-2" title="Diferencia de sets">±S</th>
               <th className="px-2 py-2" title="Diferencia de puntos">±P</th>
+              <th className="px-2 py-2" title="Cociente de puntos (a favor ÷ en contra)">Coc.</th>
             </tr>
           </thead>
           <tbody>
@@ -72,6 +73,7 @@ export function StandingsTable({ cat, nombre, rows }: { cat: Category; nombre: s
                   <td className="px-2 py-2">{r.perdidos}</td>
                   <td className="px-2 py-2">{r.difSets > 0 ? '+' : ''}{r.difSets}</td>
                   <td className="px-2 py-2">{r.difPuntos > 0 ? '+' : ''}{r.difPuntos}</td>
+                  <td className="px-2 py-2">{r.jugados === 0 ? '—' : !isFinite(r.cociente) ? '∞' : r.cociente.toFixed(2)}</td>
                 </tr>
               )
             })}

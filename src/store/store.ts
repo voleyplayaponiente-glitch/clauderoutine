@@ -25,6 +25,16 @@ function migrateTournament(t: Tournament): Tournament {
         subcategorias: c.config.subcategorias ?? [],
         formatoFinal: c.config.formatoFinal ?? 'eliminacion_simple',
         criterioDivision: c.config.criterioDivision ?? 'primeros_de_grupo',
+        resultadoLibre: c.config.resultadoLibre ?? false,
+        // Asegura que el criterio de cociente esté disponible para reordenar
+        // en torneos guardados antes de añadirlo.
+        tiebreakOrder: c.config.tiebreakOrder?.includes('cociente_puntos')
+          ? c.config.tiebreakOrder
+          : [
+              ...(c.config.tiebreakOrder ?? []).filter((x) => x !== 'puntos_favor' && x !== 'enfrentamiento_directo'),
+              'cociente_puntos' as const,
+              ...(c.config.tiebreakOrder ?? []).filter((x) => x === 'puntos_favor' || x === 'enfrentamiento_directo'),
+            ],
       },
     })),
   }

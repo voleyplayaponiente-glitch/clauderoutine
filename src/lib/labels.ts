@@ -43,6 +43,7 @@ export const TIEBREAK_LABEL: Record<TiebreakCriterion, string> = {
   diferencia_sets: 'Diferencia de sets',
   sets_favor: 'Sets a favor',
   diferencia_puntos: 'Diferencia de puntos',
+  cociente_puntos: 'Cociente de puntos (a favor ÷ en contra)',
   puntos_favor: 'Puntos a favor',
   enfrentamiento_directo: 'Enfrentamiento directo',
 }

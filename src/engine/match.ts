@@ -18,6 +18,7 @@ export interface Scoring {
   puntosPorSet: number
   puntosSetDecisivo: number
   diferenciaDosPuntos: boolean
+  resultadoLibre: boolean
 }
 
 /**
@@ -30,6 +31,7 @@ export function effectiveScoring(config: CompetitionConfig, override?: ScoringOv
     puntosPorSet: override?.puntosPorSet ?? config.puntosPorSet,
     puntosSetDecisivo: override?.puntosSetDecisivo ?? config.puntosSetDecisivo,
     diferenciaDosPuntos: override?.diferenciaDosPuntos ?? config.diferenciaDosPuntos,
+    resultadoLibre: override?.resultadoLibre ?? config.resultadoLibre ?? false,
   }
 }
 
@@ -129,9 +131,12 @@ export function validateSet(
   const min = Math.min(set.local, set.visitante)
   if (set.local < 0 || set.visitante < 0) return 'Los puntos no pueden ser negativos.'
   if (set.local === set.visitante) return 'Un set no puede terminar en empate.'
-  if (max < objetivo) return `El ganador del set debe llegar al menos a ${objetivo} puntos.`
-  if (sc.diferenciaDosPuntos) {
-    // if winner went above target, difference must be exactly 2 (deuce) unless min < target-... simplified: diff >= 2
+  // Marcador libre: no se exige llegar al objetivo (p. ej. grupos que juegan a 15
+  // frente a otros a 21); solo se exige diferencia de 2 puntos.
+  if (!sc.resultadoLibre && max < objetivo) {
+    return `El ganador del set debe llegar al menos a ${objetivo} puntos.`
+  }
+  if (sc.resultadoLibre || sc.diferenciaDosPuntos) {
     if (max - min < 2) return 'Debe haber una diferencia mínima de 2 puntos.'
   }
   return null

@@ -87,6 +87,33 @@ describe('computeStandings', () => {
     expect(s.slice(0, 3).map((r) => r.teamId)).toEqual(['C', 'A', 'B'])
   })
 
+  it('breaks a tie by points ratio, neutral to 21 vs 15', () => {
+    // Marcador libre a un set: A juega "a 21", B "a 15". Mismos triunfos (2),
+    // se desempata por cociente (favor/contra), que no depende de la escala.
+    const cfg = {
+      ...config,
+      alMejorDeTres: false,
+      resultadoLibre: true,
+      tiebreakOrder: ['partidos_ganados', 'cociente_puntos'] as any,
+    }
+    const matches: Match[] = [
+      m('1', 'A', 'C', [[21, 10]]), // A 2.1 de cociente parcial
+      m('2', 'A', 'D', [[21, 10]]),
+      m('3', 'B', 'C', [[15, 7]]), // B ~2.14 de cociente
+      m('4', 'B', 'D', [[15, 7]]),
+    ]
+    const s = computeStandings(group, matches, cfg)
+    const A = s.find((r) => r.teamId === 'A')!
+    const B = s.find((r) => r.teamId === 'B')!
+    expect(A.ganados).toBe(2)
+    expect(B.ganados).toBe(2)
+    expect(A.cociente).toBeCloseTo(42 / 20, 5)
+    expect(B.cociente).toBeCloseTo(30 / 14, 5)
+    // B gana el desempate por cociente pese a jugar a 15 (menos puntos absolutos)
+    expect(s[0].teamId).toBe('B')
+    expect(s[1].teamId).toBe('A')
+  })
+
   it('ignores unfinished matches', () => {
     const matches: Match[] = [
       { ...m('1', 'A', 'B', [[21, 10]]), status: 'pendiente' },

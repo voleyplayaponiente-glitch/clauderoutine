@@ -31,6 +31,12 @@ function emptyAcc(teamId: string): Acc {
   }
 }
 
+/** Cociente de puntos a favor/contra (neutral ante 21 vs 15). */
+function cocienteDe(a: Acc): number {
+  if (a.puntosContra > 0) return a.puntosFavor / a.puntosContra
+  return a.puntosFavor > 0 ? Number.POSITIVE_INFINITY : 0
+}
+
 function criterionValue(a: Acc, c: TiebreakCriterion): number {
   switch (c) {
     case 'partidos_ganados':
@@ -41,6 +47,8 @@ function criterionValue(a: Acc, c: TiebreakCriterion): number {
       return a.setsFavor
     case 'diferencia_puntos':
       return a.puntosFavor - a.puntosContra
+    case 'cociente_puntos':
+      return cocienteDe(a)
     case 'puntos_favor':
       return a.puntosFavor
     case 'enfrentamiento_directo':
@@ -172,6 +180,7 @@ export function computeStandings(
       puntosFavor: a.puntosFavor,
       puntosContra: a.puntosContra,
       difPuntos: a.puntosFavor - a.puntosContra,
+      cociente: cocienteDe(a),
       puntosClasificacion: a.ganados * 2,
       empateSinResolver: unresolvedIds.has(a.teamId),
     }
