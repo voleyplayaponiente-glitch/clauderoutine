@@ -2,7 +2,6 @@ import type { BracketDivision, Category, Match, Phase } from '@/types'
 import { BYE } from '@/types'
 import { computeOutcome } from '@/engine/match'
 import { podio } from '@/engine/doubleElim'
-import { teamLabel } from './MatchResult'
 import { PHASE_LABEL } from '@/lib/labels'
 import { IconTrophy } from './icons'
 
@@ -211,8 +210,13 @@ function BracketCard({ cat, m, onPick }: { cat: Category; m: Match; onPick?: (m:
               fontWeight: isWinner ? 700 : 500,
             }}
           >
-            <span className="truncate text-sm" style={{ opacity: finished && !isWinner ? 0.55 : 1 }}>
-              {sideLabel(cat, m, side)}
+            <span className="flex flex-col min-w-0" style={{ opacity: finished && !isWinner ? 0.55 : 1 }}>
+              <span className="truncate text-sm">{sideInfo(cat, m, side).name}</span>
+              {sideInfo(cat, m, side).origin && (
+                <span className="truncate text-muted" style={{ fontSize: 10, lineHeight: 1.2 }}>
+                  {sideInfo(cat, m, side).origin}
+                </span>
+              )}
             </span>
             {finished && <span className="font-bold text-sm">{score}</span>}
           </div>
@@ -225,8 +229,20 @@ function BracketCard({ cat, m, onPick }: { cat: Category; m: Match; onPick?: (m:
   )
 }
 
-function sideLabel(cat: Category, m: Match, side: 'local' | 'visitante'): string {
+/**
+ * Nombre a mostrar y, si procede, el origen («1º Grupo A»). Cuando el equipo ya
+ * está definido se muestra su nombre y, en los cruces de 1.ª ronda (con semilla),
+ * también de dónde viene, para identificarlo mejor.
+ */
+function sideInfo(cat: Category, m: Match, side: 'local' | 'visitante'): { name: string; origin?: string } {
   const id = side === 'local' ? m.localId : m.visitanteId
-  if (id === BYE) return '—'
-  return teamLabel(cat, m, side)
+  if (id === BYE) return { name: '—' }
+  const seed = side === 'local' ? m.seedLocal : m.seedVisitante
+  const placeholder = side === 'local' ? m.localPlaceholder : m.visitantePlaceholder
+  if (id) {
+    const name = cat.teams.find((t) => t.id === id)?.nombre ?? '¿?'
+    const origin = seed && placeholder && placeholder !== 'Por definir' ? placeholder : undefined
+    return { name, origin }
+  }
+  return { name: placeholder ?? 'Por definir' }
 }
