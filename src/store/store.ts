@@ -17,26 +17,31 @@ import type { DrawOptions } from '@/engine/groups'
 function migrateTournament(t: Tournament): Tournament {
   return {
     ...t,
-    categories: t.categories.map((c) => ({
-      ...c,
-      config: {
-        ...c.config,
-        jugadoresPorEquipo: c.config.jugadoresPorEquipo ?? 5,
-        subcategorias: c.config.subcategorias ?? [],
-        formatoFinal: c.config.formatoFinal ?? 'eliminacion_simple',
-        criterioDivision: c.config.criterioDivision ?? 'primeros_de_grupo',
-        resultadoLibre: c.config.resultadoLibre ?? false,
-        // Asegura que el criterio de cociente esté disponible para reordenar
-        // en torneos guardados antes de añadirlo.
-        tiebreakOrder: c.config.tiebreakOrder?.includes('cociente_puntos')
-          ? c.config.tiebreakOrder
-          : [
-              ...(c.config.tiebreakOrder ?? []).filter((x) => x !== 'puntos_favor' && x !== 'enfrentamiento_directo'),
-              'cociente_puntos' as const,
-              ...(c.config.tiebreakOrder ?? []).filter((x) => x === 'puntos_favor' || x === 'enfrentamiento_directo'),
-            ],
-      },
-    })),
+    categories: t.categories.map((c) => {
+      const migrated: Category = {
+        ...c,
+        config: {
+          ...c.config,
+          jugadoresPorEquipo: c.config.jugadoresPorEquipo ?? 5,
+          subcategorias: c.config.subcategorias ?? [],
+          formatoFinal: c.config.formatoFinal ?? 'eliminacion_simple',
+          criterioDivision: c.config.criterioDivision ?? 'primeros_de_grupo',
+          resultadoLibre: c.config.resultadoLibre ?? false,
+          // Asegura que el criterio de cociente esté disponible para reordenar
+          // en torneos guardados antes de añadirlo.
+          tiebreakOrder: c.config.tiebreakOrder?.includes('cociente_puntos')
+            ? c.config.tiebreakOrder
+            : [
+                ...(c.config.tiebreakOrder ?? []).filter((x) => x !== 'puntos_favor' && x !== 'enfrentamiento_directo'),
+                'cociente_puntos' as const,
+                ...(c.config.tiebreakOrder ?? []).filter((x) => x === 'puntos_favor' || x === 'enfrentamiento_directo'),
+              ],
+        },
+      }
+      // Resuelve el cuadro al cargar/importar/restaurar: si los grupos ya están
+      // jugados, los cruces muestran los equipos reales (y no solo «2º Grupo D»).
+      return refreshCategory(migrated)
+    }),
   }
 }
 
