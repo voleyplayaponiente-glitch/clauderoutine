@@ -84,6 +84,37 @@ Cada categoría es totalmente independiente (equipos, grupos, resultados, cuadro
 - Migración: `migrateTournament` en `store.ts` rellena `jugadoresPorEquipo`/`subcategorias`/`formatoFinal`/`criterioDivision`/`resultadoLibre` y añade `cociente_puntos` al orden de desempates en datos guardados antiguos (aplicado en init/import/replaceAll).
 - CSV: exporta `Jugador1..N` + `Subcategoria`; importación por cabecera (compatible con exports antiguos de 2 jugadores) con respaldo posicional.
 
+## Recetas operativas de torneos (aprendido montando el Benidorm)
+- **El cuadro se resuelve al cargar/importar/restaurar:** `migrateTournament` (store.ts) pasa
+  cada categoría por `refreshCategory` tras migrar, además de al guardar un resultado. Por eso
+  un JSON importado con los grupos ya jugados muestra los equipos reales en los cruces, no solo
+  «2º Grupo D». Si alguna vez vuelven a salir placeholders con grupos completos, revisar que
+  esa resolución en `migrateTournament` siga activa.
+- **Tarjetas del cuadro** (`BracketView.tsx`, `sideInfo`): cuando el equipo está resuelto se
+  muestra **nombre + origen** («1º Grupo A» como 2.ª línea pequeña) en los cruces de 1.ª ronda
+  (los que tienen `seedLocal`/`seedVisitante`); en rondas posteriores, solo el nombre.
+- **Reparto Oro/Plata por nº de parejas:** se controla con `config.clasificadosPorGrupo`
+  (criterio `primeros_de_grupo`): los N primeros de **cada** grupo → Oro, el resto → Plata.
+  Ej. 4 grupos con N=3 → Oro 12; N≥tamaño del grupo mayor → **todas a Oro** (Plata vacía, sin
+  cuadro). `seedDivisions` tolera N mayor que el tamaño de un grupo (omite rangos inexistentes).
+- **Cambiar el reparto en un torneo YA JUGADO sin perder resultados:** NO regenerar desde cero
+  (el generador crea partidos vacíos). Receta: cargar el backup, cambiar
+  `clasificadosPorGrupo` por categoría, **conservar** los `matches` de `phase==='grupos'`
+  (con sus resultados), eliminar los de `phase==='cuadro'` y regenerar solo los cuadros con
+  `generateDoubleElimination(groups, config, maxNumeroGrupo+1)`. Opcional: pre-resolver con
+  `refreshCategory` antes de guardar el JSON. (Scripts de ejemplo en el scratchpad de la sesión.)
+- **Seed/siembra por rendimiento con cociente:** calcular con el **motor real**
+  (`computeStandings` por grupo) sobre el backup con resultados; ordenar cada división por
+  `% victorias → cociente (PF÷PC) → PF`. El cociente desempata grupos que juegan a 21 vs 15
+  (neutral a la escala). Nota: dentro del grupo el 1.er criterio es *partidos ganados*, así que
+  3 victorias van por delante de 2 aunque el cociente sea menor.
+- **Puntuación por grupo:** grupos de 4 suelen ir a 21 y los de 5 a 15; con `resultadoLibre`
+  activo no se exige llegar al tope, solo diferencia de 2 y no empate. Se fija como override en
+  cada `Group` (`puntosPorSet`, etc.) y se aplica vía `effectiveScoring`.
+- **Importar en la PWA:** Copia de seguridad → Restaurar usa `replaceAll` (**reemplaza TODOS**
+  los torneos, no fusiona). Tras desplegar, recordar al usuario recargar la PWA (Cmd+R ×2 o
+  Cmd+Q) para tener el código nuevo antes de importar; recargar no borra IndexedDB.
+
 ## Convenciones
 - Interfaz **en español**; mensajes de error en español.
 - Mantener el motor sin dependencias de React (testeable de forma aislada).
