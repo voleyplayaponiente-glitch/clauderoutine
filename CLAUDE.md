@@ -233,7 +233,8 @@ y aplica vía repos (trabaja → centro_id del centro de la plantilla). Devuelve
 {turnosAplicados, trabajadoresAfectados, avisos[]} que la UI muestra en un Modal; las vistas se
 remontan (key=recarga). Endpoints `/api/cuadrante/{plantilla,importar}`. PDF NO soportado para
 importar (decisión honesta: un PDF es una impresión, extracción no fiable; el flujo es plantilla
-Excel). Escritorio: no implementado (grupo opcional).
+Excel). Escritorio: no implementado (grupo opcional). **✅ Confirmado funcionando por el usuario
+(28/12/2026, v1.4.0).**
 
 **Pendiente / ideas:** confirmar si el plus de transporte va exento; permitir nº de pagas extra distinto
 de 3; posible selector de color/tamaño de pastillas y **mostrar código junto al nombre en la agenda**;
