@@ -23,6 +23,7 @@ import {
   htmlListadoTrabajadores
 } from '../main/services/html-docs'
 import { bufferFichaAltaExcel, parseFichaAlta } from '../main/services/ficha-alta'
+import { bufferPlantillaCuadrante, aplicarCuadranteExcel } from '../main/services/importar-cuadrante'
 
 const PORT = Number(process.env.PORT || 3000)
 const WEB_DIR = process.env.GESTOR_WEB_DIR || join(process.cwd(), 'dist-web')
@@ -242,6 +243,36 @@ app.get('/api/export/trabajadores-excel', async (req, res) => {
     res.end(buf)
   } catch (e) {
     res.status(500).send((e as Error).message)
+  }
+})
+
+// ---- Importación del cuadrante mensual (plantilla Excel por centro) ----
+app.get('/api/cuadrante/plantilla', async (req, res) => {
+  try {
+    const buf = await bufferPlantillaCuadrante(
+      nInt(req.query.empresa),
+      nInt(req.query.centro),
+      nInt(req.query.anio),
+      nInt(req.query.mes)
+    )
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="cuadrante-${req.query.anio}-${req.query.mes}-centro${req.query.centro}.xlsx"`
+    )
+    res.end(buf)
+  } catch (e) {
+    res.status(500).send((e as Error).message)
+  }
+})
+
+app.post('/api/cuadrante/importar', express.raw({ type: '*/*', limit: '20mb' }), async (req, res) => {
+  try {
+    if (!req.body || !(req.body as Buffer).length) return res.status(400).json({ error: 'Fichero vacío' })
+    const resumen = await aplicarCuadranteExcel(req.body as Buffer)
+    res.json({ ok: true, resumen })
+  } catch (e) {
+    res.status(400).json({ error: (e as Error).message })
   }
 })
 

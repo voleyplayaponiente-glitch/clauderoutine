@@ -91,6 +91,35 @@ export const webApi: ApiGestor = {
     actualizar: (id, d) => rpc('convenios:actualizar', id, d),
     borrar: (id) => rpc('convenios:borrar', id)
   },
+  cuadranteImport: {
+    plantilla: async (empresaId, centroId, anio, mes) => {
+      descargar(`/api/cuadrante/plantilla?empresa=${empresaId}&centro=${centroId}&anio=${anio}&mes=${mes}`)
+      return { ok: true }
+    },
+    importar: () =>
+      new Promise((resolve) => {
+        const input = document.createElement('input')
+        input.type = 'file'
+        input.accept = '.xlsx'
+        input.onchange = async () => {
+          const file = input.files?.[0]
+          if (!file) return resolve({ ok: false })
+          try {
+            const r = await fetch('/api/cuadrante/importar', {
+              method: 'POST',
+              headers: { 'content-type': 'application/octet-stream' },
+              body: await file.arrayBuffer()
+            })
+            const data = await r.json().catch(() => ({}))
+            if (r.ok) resolve({ ok: true, resumen: data.resumen })
+            else resolve({ ok: false, error: data?.error || 'No se pudo importar el cuadrante' })
+          } catch (e) {
+            resolve({ ok: false, error: (e as Error).message })
+          }
+        }
+        input.click()
+      })
+  },
   fichaAlta: {
     plantilla: async () => {
       descargar('/api/ficha-alta/plantilla')

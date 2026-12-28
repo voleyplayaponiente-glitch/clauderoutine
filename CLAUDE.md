@@ -219,6 +219,22 @@ documento según filtro). Nota entorno: en el contenedor nuevo Chromium está en
 `/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` (la ruta cambia entre contenedores: hacer
 `ls /opt/pw-browsers/`).
 
+**Fase 15 (28/12/2026) — Importación del cuadrante mensual por Excel:** en Cuadrantes (solo web,
+`window.api.cuadranteImport` opcional) selector de centro + «📥 Plantilla Excel» + «📤 Importar
+cuadrante…». La plantilla (`services/importar-cuadrante.ts`, `bufferPlantillaCuadrante`) es por
+centro+mes: días en filas (`"1 Lun"` en col A), trabajadores de ese centro en columnas (cabecera
+`"cod · APELLIDOS, NOMBRE"`), PRECARGADA con los turnos actuales (trabaja de ese centro →
+`"HH:MM-HH:MM[ y ...]"`, resto → L/V/B/F/P; trabaja de OTRO centro → en blanco), hoja `config`
+veryHidden con magia GL-CUADRANTE-1 + empresaId/centroId/anio/mes. `aplicarCuadranteExcel` casa
+columnas por código y si no por nombre (independiente del orden), interpreta celdas con
+`parsearCeldaTurno` (motor puro `shared/importar.ts`, CON TESTS → 43: horarios `10:00-16:00`,
+`10-16`, `10 a 16`, `10.30-15.30`, partido con y|/|+, L/V/B/F/P, vacío=no tocar, errores con motivo)
+y aplica vía repos (trabaja → centro_id del centro de la plantilla). Devuelve resumen
+{turnosAplicados, trabajadoresAfectados, avisos[]} que la UI muestra en un Modal; las vistas se
+remontan (key=recarga). Endpoints `/api/cuadrante/{plantilla,importar}`. PDF NO soportado para
+importar (decisión honesta: un PDF es una impresión, extracción no fiable; el flujo es plantilla
+Excel). Escritorio: no implementado (grupo opcional).
+
 **Pendiente / ideas:** confirmar si el plus de transporte va exento; permitir nº de pagas extra distinto
 de 3; posible selector de color/tamaño de pastillas y **mostrar código junto al nombre en la agenda**;
 **arrastrar-y-soltar** turnos; **festivos por provincia** autocargados; firma digitalizada en el PDF.

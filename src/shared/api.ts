@@ -67,6 +67,22 @@ export interface ApiGestor {
     actualizar(id: number, d: NuevoConvenioSalario): Promise<ConvenioSalario>
     borrar(id: number): Promise<void>
   }
+  /** Solo en la versión web: plantilla del cuadrante mensual e importación. */
+  cuadranteImport?: {
+    plantilla(empresaId: number, centroId: number, anio: number, mes: number): Promise<ResultadoOperacion>
+    importar(): Promise<{
+      ok: boolean
+      resumen?: {
+        centro: string
+        anio: number
+        mes: number
+        turnosAplicados: number
+        trabajadoresAfectados: number
+        avisos: string[]
+      }
+      error?: string
+    }>
+  }
   /** Solo en la versión web: plantilla de ficha de alta e importación. */
   fichaAlta?: {
     plantilla(): Promise<ResultadoOperacion>

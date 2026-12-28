@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Centro, SituacionDia, Trabajador, Turno } from '@shared/types'
 import { useApp } from '../App'
-import { Vacio, useUI } from '../components'
+import { Modal, Vacio, useUI } from '../components'
 import { horasDia, resumenMesTrabajador } from '@shared/calculos'
 import { avisosMes, type Aviso } from '@shared/avisos'
 import { DIAS_SEMANA_CORTO, MESES, diaSemanaIso, numEs, horaAMinutos } from '@shared/fechas'
@@ -20,12 +20,24 @@ const hoy = new Date()
 
 export function PantallaCuadrante(): React.JSX.Element {
   const { empresa } = useApp()
+  const { toast } = useUI()
   const [anio, setAnio] = useState(hoy.getFullYear())
   const [mes, setMes] = useState(hoy.getMonth() + 1)
   const [vista, setVista] = useState<'trabajador' | 'centro'>('trabajador')
   const [centros, setCentros] = useState<Centro[]>([])
   const [trabajadores, setTrabajadores] = useState<Trabajador[]>([])
   const [festivos, setFestivos] = useState<Set<string>>(new Set())
+  // Importación del cuadrante por Excel (solo versión web)
+  const [centroPlantilla, setCentroPlantilla] = useState('')
+  const [resumenImport, setResumenImport] = useState<{
+    centro: string
+    anio: number
+    mes: number
+    turnosAplicados: number
+    trabajadoresAfectados: number
+    avisos: string[]
+  } | null>(null)
+  const [recarga, setRecarga] = useState(0)
 
   useEffect(() => {
     if (!empresa) return
@@ -85,12 +97,89 @@ export function PantallaCuadrante(): React.JSX.Element {
         <button className={'btn small' + (vista === 'centro' ? ' primary' : '')} onClick={() => setVista('centro')}>
           Vista por centro
         </button>
+        {window.api.cuadranteImport && centros.length > 0 && (
+          <>
+            <span className="spacer" />
+            <select
+              className="mini"
+              title="Centro de la plantilla"
+              value={centroPlantilla}
+              onChange={(e) => setCentroPlantilla(e.target.value)}
+            >
+              {centros.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.nombre}
+                </option>
+              ))}
+            </select>
+            <button
+              className="btn small"
+              title="Descarga el Excel del mes de ese centro para rellenar los horarios"
+              onClick={async () => {
+                await window.api.cuadranteImport!.plantilla(
+                  empresa.id,
+                  Number(centroPlantilla || centros[0].id),
+                  anio,
+                  mes
+                )
+                toast('Plantilla descargada: rellena los horarios y súbela con «Importar»')
+              }}
+            >
+              📥 Plantilla Excel
+            </button>
+            <button
+              className="btn small"
+              onClick={async () => {
+                const r = await window.api.cuadranteImport!.importar()
+                if (!r.ok) {
+                  if (r.error) toast('Error: ' + r.error)
+                  return
+                }
+                setResumenImport(r.resumen ?? null)
+                setRecarga((n) => n + 1)
+              }}
+            >
+              📤 Importar cuadrante…
+            </button>
+          </>
+        )}
       </div>
+
+      {resumenImport && (
+        <Modal
+          title="Cuadrante importado"
+          onClose={() => setResumenImport(null)}
+          actions={
+            <button className="btn primary" onClick={() => setResumenImport(null)}>
+              Entendido
+            </button>
+          }
+        >
+          <p>
+            <b>{resumenImport.centro}</b> — {MESES[resumenImport.mes - 1]} {resumenImport.anio}:{' '}
+            se han aplicado <b>{resumenImport.turnosAplicados}</b> turnos de{' '}
+            <b>{resumenImport.trabajadoresAfectados}</b> trabajador(es).
+          </p>
+          {resumenImport.avisos.length > 0 ? (
+            <>
+              <p className="muted">Celdas que no se han podido aplicar (revísalas a mano):</p>
+              {resumenImport.avisos.map((a, i) => (
+                <div key={i} className="aviso aviso">
+                  ⚠️ {a}
+                </div>
+              ))}
+            </>
+          ) : (
+            <div className="aviso info">✅ Todas las celdas se han entendido correctamente.</div>
+          )}
+        </Modal>
+      )}
 
       <Leyenda centros={centros} />
 
       {vista === 'trabajador' ? (
         <VistaTrabajador
+          key={`vt-${recarga}`}
           empresaId={empresa.id}
           anio={anio}
           mes={mes}
@@ -100,7 +189,7 @@ export function PantallaCuadrante(): React.JSX.Element {
           festivos={festivos}
         />
       ) : (
-        <VistaCentro empresaId={empresa.id} anio={anio} mes={mes} centros={centros} trabajadores={trabajadores} />
+        <VistaCentro key={`vc-${recarga}`} empresaId={empresa.id} anio={anio} mes={mes} centros={centros} trabajadores={trabajadores} />
       )}
     </>
   )
